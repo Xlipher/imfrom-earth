@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earthling — I'm From Earth · David's Designs Studio</title>
+<meta name="description" content="An Earthling's own webpage on I'm From Earth — a social home for the whole planet.">
+<link rel="stylesheet" href="/style.css">
+<style>
+.profile-hero{padding:2.4rem 0 .5rem;text-align:center}
+.avatar{width:120px;height:120px;margin:0 auto;border-radius:50%;border:3px solid #f5c542;background:radial-gradient(circle at 35% 30%,#2f8fff,#123f8f 70%,#071a44);display:flex;align-items:center;justify-content:center;font-size:2.6rem;font-weight:900;color:#ffe08a}
+.profile-hero h1{font-size:clamp(2rem,6vw,3.4rem);margin:.6rem 0 .2rem}
+.profile-hero p{opacity:.92;line-height:1.65}
+.badge-row{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin:1rem 0}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="badge" aria-hidden="true">:-:</span> David's Designs · imfrom.earth</a>
+  <nav class="hotbar" aria-label="Hotbar"><a href="/">Home</a><a href="/about">About</a><a href="/earthfeed">Earthfeed</a><a href="/explore">Explore</a><a href="/games">Games</a><a href="/atom">Atom Game</a><a href="/mmorpg">2D MMORPG</a><a href="/worlds">Worlds</a><a href="/profiles">Profiles</a><a href="/images">Images</a><a href="/videos">Videos</a><a href="/cosmic-address">Cosmic Address</a><a href="/ui">UI</a><a href="/davids">The Davids</a><a href="/david">David Agent</a><a href="/council">Council</a><a href="/davidai">Davidai</a><a href="/missions">Missions</a><a href="/founding-developers">Founding Developers</a><a href="/mission-log-001">Mission Log #001</a><a href="/earth-pass">Earth Pass</a><a href="/contact">Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/#accounts">Accounts</a></nav>
+</header>
+<main>
+  <section class="profile-hero">
+    <div class="avatar" id="avatar">:■:</div>
+    <h1 id="name">Earthling</h1>
+    <p id="handle">@earthling</p>
+    <div class="badge-row">
+      <span class="badge" id="earthlingNo">Earthling #—</span>
+      <span class="badge" id="joined">Joined —</span>
+      <span class="badge">I'm From Earth :■:</span>
+    </div>
+    <p id="status">Loading this Earthling's page…</p>
+    <p><a class="btn gold" href="/#accounts">Get your own Earthling page</a> <a class="btn ghost" href="/profiles">Meet the Earthlings</a></p>
+  </section>
+</main>
+<footer>
+  <p>I'm From Earth · David's Designs Studio · imfrom.earth · A social home for Earthlings · !:-:! :■:</p>
+</footer>
+<button id="mascot" type="button" aria-label="Poke the speechless mascot">
+  <span id="mascotBubble" hidden>:-:</span>
+  <span class="mascot-face" aria-hidden="true">:-:</span>
+</button>
+<script>
+const m=document.getElementById('mascot'),b=document.getElementById('mascotBubble');
+m.addEventListener('click',()=>{b.hidden=false;setTimeout(()=>b.hidden=true,1400);});
+const parts=location.pathname.split('/').filter(Boolean);
+const u=new URLSearchParams(location.search).get('u')||(parts[0]==='earthling'?parts[1]:parts[0]||'');
+if(!u){document.getElementById('status').textContent='No Earthling named in this address. Claim yours in Accounts!';}
+else fetch('/api/profile?u='+encodeURIComponent(u)).then(async r=>{
+  const d=await r.json();
+  if(!r.ok)throw new Error(d.error||'Not found');
+  const p=d.profile;
+  const display=[p.first_name,p.last_name].filter(Boolean).join(' ')||p.username;
+  document.title=display+' (@'+p.username+') — I\'m From Earth';
+  document.getElementById('name').textContent=display;
+  document.getElementById('handle').textContent='@'+p.username+' · imfrom.earth/'+p.username;
+  document.getElementById('avatar').textContent=(display[0]||':').toUpperCase();
+  document.getElementById('earthlingNo').textContent='Earthling #'+p.earthling_no;
+  document.getElementById('joined').textContent='Joined '+new Date(p.joined).toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
+  document.getElementById('status').textContent=display+' is from Earth — one planet, one crew. Say hi from where you are!';
+}).catch(e=>{
+  document.getElementById('name').textContent='Earthling not found';
+  document.getElementById('status').textContent='No Earthling with that name yet. The seat could be yours — join in Accounts.';
+});
+</script>
+</body>
+</html>

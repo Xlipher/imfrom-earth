@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — I'm From Earth · David's Designs Studio</title>
+<meta name="description" content="A social home for the whole planet — the I'm From Earth mission by David's Designs Studio.">
+<link rel="stylesheet" href="/style.css">
+<style>
+.page-hero{padding:2.2rem 0 .5rem;text-align:center}
+.page-hero h1{font-size:clamp(2.2rem,7vw,4rem);margin:.2rem 0;text-transform:uppercase;letter-spacing:.02em}
+.page-hero p{max-width:760px;margin:.6rem auto;line-height:1.65;opacity:.92}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:1.4rem 0}
+.info-card{background:rgba(255,255,255,.04);border:2px solid var(--line);border-radius:18px;padding:1.1rem 1.2rem}
+.info-card h3{margin:.2rem 0 .5rem;color:#ffe08a}
+.info-card p,.info-card li{line-height:1.6;opacity:.92}
+.stamp{font-weight:900;color:#f5c542;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
+.story{max-width:820px;margin:0 auto 1.2rem;background:rgba(255,255,255,.04);border:2px solid var(--line);border-radius:18px;padding:1.2rem 1.4rem}
+.story h3{margin:.2rem 0;color:#ffe08a}.story p{line-height:1.65;opacity:.94}
+.price{font-size:2rem;font-weight:900;color:#f5c542}
+.center{text-align:center}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="badge" aria-hidden="true">:-:</span> David's Designs · imfrom.earth</a>
+  <nav class="hotbar" aria-label="Hotbar"><a href="/">Home</a><a href="/about">About</a><a href="/earthfeed">Earthfeed</a><a href="/explore">Explore</a><a href="/games">Games</a><a href="/atom">Atom Game</a><a href="/mmorpg">2D MMORPG</a><a href="/worlds">Worlds</a><a href="/profiles">Profiles</a><a href="/images">Images</a><a href="/videos">Videos</a><a href="/cosmic-address">Cosmic Address</a><a href="/ui">UI</a><a href="/davids">The Davids</a><a href="/david">David Agent</a><a href="/council">Council</a><a href="/davidai">Davidai</a><a href="/missions">Missions</a><a href="/founding-developers">Founding Developers</a><a href="/mission-log-001">Mission Log #001</a><a href="/earth-pass">Earth Pass</a><a href="/contact">Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/#accounts">Accounts</a></nav>
+</header>
+<main>
+  <section class="page-hero">
+    <div class="badge">:-: David's Designs Studio</div>
+    <h1>A Social Home<br>for the Whole Planet</h1>
+    <p>I'm From Earth is a playful social home for humans everywhere. Wherever you wake up, you belong here — everyday stories beside a living picture of the world, with the paladin, druid, warrior, priest, boy explorer and the speechless :-: mascot on crew.</p>
+  </section>
+  <section class="section">
+    <div class="cards">
+      <article class="info-card"><div class="stamp">The Mission</div><h3>Everyday stories, not highlight reels</h3><p>We unite the planet through real, ordinary stories: your sky, your street, your small good moments — shared with Earthlings on every continent.</p></article>
+      <article class="info-card"><div class="stamp">Our Values</div><h3>Kindness · Curiosity · Care</h3><p>Assume good intent. Stay curious about how life looks elsewhere. Care for the one planet we all share — Overview Effect, Earth by the Numbers, Pale Blue Dot.</p></article>
+      <article class="info-card"><div class="stamp">What Earthlings Do</div><h3>Post · Explore · Play · Challenge</h3><p>Share moments on the Earthfeed, explore live views of Earth, play games together, and join weekly global challenges like Show Us Your Sky.</p></article>
+      <article class="info-card"><div class="stamp">The Crew</div><h3>One planet. One crew.</h3><p>Paladin, druid, warrior and priest, the boy explorer, Computer Planets, Computer Stars, AI Planets and AI Stars — and :■:, four circles at 90° with a square in the middle.</p></article>
+    </div>
+    <p class="center"><a class="btn gold" href="/#accounts">Join the Earthlings</a> <a class="btn ghost" href="/earthfeed">Read the Earthfeed</a></p>
+  </section>
+</main>
+<footer>
+  <p>I'm From Earth · David's Designs Studio · imfrom.earth · A social home for Earthlings · <a href="/contact">Contact</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/earth-pass">Earth Pass</a> · !:-:! :■:</p>
+</footer>
+<button id="mascot" type="button" aria-label="Poke the speechless mascot">
+  <span id="mascotBubble" hidden>:-:</span>
+  <span class="mascot-face" aria-hidden="true">:-:</span>
+</button>
+<script>
+const m=document.getElementById('mascot'),b=document.getElementById('mascotBubble');
+m.addEventListener('click',()=>{b.hidden=false;setTimeout(()=>b.hidden=true,1400);});
+</script>
+</body>
+</html>

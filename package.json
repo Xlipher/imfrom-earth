@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "pg": "^8.13.1"
+  },
+  "description": "I'm From Earth \u2014 David's Designs \u00b7 imfrom.earth (Vercel + Neon Postgres)",
+  "engines": {
+    "node": ">=18"
+  },
+  "name": "imfrom-earth-public",
+  "private": true,
+  "scripts": {
+    "check": "node --check server.js && for f in api/*.js public/app.js public/david-agent.js public/ai-david.js public/council.js; do node --check \"$f\" || exit 1; done && echo OK",
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "version": "1.0.0"
+}

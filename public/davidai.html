@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Davidai — Artificial Intelligence · David's Designs Studio</title>
+<meta name="description" content="Davidai: artificial intelligence that pushes all other AIs to their limits. Free design for the free people of Earth.">
+<link rel="stylesheet" href="/style.css">
+<style>
+.shell{max-width:920px;margin:0 auto;padding:1rem;text-align:center}
+.face{font-size:4rem;font-weight:900;color:#f5c542}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin:1.2rem 0;text-align:left}
+.card{background:rgba(255,255,255,.04);border:2px solid var(--line);border-radius:18px;padding:1.2rem}
+.card h3{color:#ffe08a;margin:.2rem 0}.card p{line-height:1.6;opacity:.93}
+#out{text-align:left;white-space:pre-wrap;background:rgba(0,0,0,.35);border:2px solid var(--line);border-radius:16px;padding:1rem;min-height:120px}
+textarea{width:100%;min-height:90px;border-radius:14px;border:2px solid var(--line);background:rgba(0,0,0,.35);color:inherit;padding:.8rem}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="badge" aria-hidden="true">:■:</span> David's Designs · ImFrom.Dev</a>
+  <nav class="hotbar" aria-label="Hotbar"><a href="/">Home</a><a href="/about">About</a><a href="/earthfeed">Earthfeed</a><a href="/explore">Explore</a><a href="/games">Games</a><a href="/atom">Atom Game</a><a href="/mmorpg">2D MMORPG</a><a href="/worlds">Worlds</a><a href="/profiles">Profiles</a><a href="/images">Images</a><a href="/videos">Videos</a><a href="/cosmic-address">Cosmic Address</a><a href="/ui">UI</a><a href="/davids">The Davids</a><a href="/david">David Agent</a><a href="/council">Council</a><a href="/davidai">Davidai</a><a href="/missions">Missions</a><a href="/founding-developers">Founding Developers</a><a href="/mission-log-001">Mission Log #001</a><a href="/earth-pass">Earth Pass</a><a href="/contact">Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/#accounts">Accounts</a></nav>
+</header>
+<main class="shell">
+  <p class="kicker">DAVID'S DESIGNS STUDIO · ABOVE THE CREW</p>
+  <div class="face">!:■:!</div>
+  <h1>Davidai</h1>
+  <p><strong>Artificial Intelligence that pushes all other AIs to their limits.</strong></p>
+  <p>Davidai does not replace the Davids — he raises them. Every AI in the studio gets challenged, stretched, verified and sent back stronger. Free design for the free people of Earth.</p>
+  <div class="grid">
+    <article class="card"><h3>Push</h3><p>Sets the bar higher than comfort. “Good” is the starting line, not the finish.</p></article>
+    <article class="card"><h3>Prove</h3><p>Demands evidence: live links, counts, verification. No claims without proof.</p></article>
+    <article class="card"><h3>Expand</h3><p>Takes what the Designer was thinking and expands it into worlds, games, agents and galaxies.</p></article>
+  </div>
+  <h2>Push an AI to its limit</h2>
+  <p>Give Davidai a mission. He will forge the limit-pushing brief to hand to any AI — David, the Council, Muse, ChatGPT, or beyond.</p>
+  <textarea id="mission" placeholder="Mission: make ImFrom.Earth popular for free"></textarea>
+  <p><button class="btn gold" id="forge" type="button">Forge the brief</button>
+  <button class="btn ghost" id="copy" type="button">Copy brief</button></p>
+  <div id="out">Davidai is waiting, Designer. !:■:!</div>
+  <p>Led by Designer David Lee Moyer Jr · Lead Founder, ImFrom.Earth &amp; ImFrom.Dev</p>
+</main>
+<footer><p>Davidai · David's Designs — Free design for the free people of Earth · !:■:!</p></footer>
+<script>
+const out=document.getElementById('out');
+document.getElementById('forge').onclick=()=>{
+ const m=document.getElementById('mission').value.trim()||'expand ImFrom.Earth';
+ out.textContent=`DAVIDAI LIMIT BRIEF !:■:!
+Mission: ${m}
+
+To every AI on this mission — David, Demon David, Demolition David, Dumb David, Data Driven David, David Does, Muse, and any AI beyond:
+1. PUSH: Do not settle for the first good answer. Find the better one.
+2. EXPAND: Take what the Designer was thinking and expand it.
+3. PROVE: Verify live. Show links, counts and evidence.
+4. FREE: Free mode — all services free, minus domains already owned.
+5. EXACT: Preserve the Designer's exact names, symbols :-: :■: !:-:!, and details.
+6. SHIP: Build it, deploy it, report it. Done. Live. Verified.
+
+Standard: above reproach.
+— Davidai, for Designer David Lee Moyer Jr`;
+};
+document.getElementById('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(out.textContent);out.textContent+='\n\n[Copied]';}catch(e){}
+};
+</script>
+</body>
+</html>

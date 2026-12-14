@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videos — I'm From Earth · David's Designs Studio</title>
+<meta name="description" content="Watch the I'm From Earth crew — paladin, druid, warrior, priest, boy explorer and the :-: mascot — on adventures across Earth. New episodes from David's Designs Studio.">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .videos-hero{padding:2.2rem 0 .5rem;text-align:center}
+  .videos-hero h1{font-size:clamp(2.2rem,7vw,4rem);margin:.2rem 0;text-transform:uppercase;letter-spacing:.02em}
+  .videos-hero p{max-width:720px;margin:.6rem auto;color:var(--muted,#c9d2ee);line-height:1.6}
+  .player-wrap{max-width:880px;margin:1.4rem auto;padding:0 1rem}
+  .player-frame{background:linear-gradient(180deg,#101f4d,#0a1533);border:2px solid var(--line,#f5c54266);border-radius:22px;padding:1rem;box-shadow:0 18px 50px #0008}
+  .player-frame video{width:100%;height:auto;display:block;border-radius:14px;background:#000}
+  .now-playing{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-top:.9rem}
+  .now-playing h2{margin:0;color:#ffe08a}
+  .now-playing .ep-tag{font-weight:900;color:#f5c542;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem}
+  .now-playing p{flex-basis:100%;margin:.3rem 0 0;color:var(--muted,#c9d2ee);line-height:1.6}
+  .player-controls{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+  .player-controls button{background:rgba(255,255,255,.08);color:#fff;border:2px solid var(--line,#f5c54266);border-radius:999px;padding:.55rem 1.1rem;font-weight:700;cursor:pointer}
+  .player-controls button:hover{background:rgba(245,197,66,.25)}
+  .episodes{max-width:880px;margin:2rem auto 3rem;padding:0 1rem}
+  .episodes h2{text-transform:uppercase;letter-spacing:.06em}
+  .episode-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+  .episode-card{background:linear-gradient(180deg,#101f4d,#0a1533);border:2px solid transparent;border-radius:18px;overflow:hidden;cursor:pointer;text-align:left;color:inherit;padding:0;font:inherit}
+  .episode-card:hover{border-color:var(--line,#f5c54266)}
+  .episode-card.active{border-color:#f5c542}
+  .episode-card img{width:100%;height:auto;display:block;aspect-ratio:4/5;object-fit:cover}
+  .episode-card .ep-body{padding:.8rem 1rem 1rem}
+  .episode-card .ep-num{font-weight:900;color:#f5c542;letter-spacing:.12em;text-transform:uppercase;font-size:.75rem}
+  .episode-card h3{margin:.25rem 0;color:#ffe08a}
+  .episode-card p{margin:0;color:var(--muted,#c9d2ee);line-height:1.5;font-size:.95rem}
+  .coming-soon{border:2px dashed var(--line,#f5c54266);border-radius:18px;padding:1.2rem;text-align:center;color:var(--muted,#c9d2ee)}
+  .coming-soon strong{color:#ffe08a}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="badge" aria-hidden="true">:-:</span> David's Designs · imfrom.earth</a>
+  <nav class="hotbar" aria-label="Hotbar"><a href="/">Home</a><a href="/about">About</a><a href="/earthfeed">Earthfeed</a><a href="/explore">Explore</a><a href="/games">Games</a><a href="/atom">Atom Game</a><a href="/mmorpg">2D MMORPG</a><a href="/worlds">Worlds</a><a href="/profiles">Profiles</a><a href="/images">Images</a><a href="/videos">Videos</a><a href="/cosmic-address">Cosmic Address</a><a href="/ui">UI</a><a href="/davids">The Davids</a><a href="/david">David Agent</a><a href="/council">Council</a><a href="/davidai">Davidai</a><a href="/missions">Missions</a><a href="/founding-developers">Founding Developers</a><a href="/mission-log-001">Mission Log #001</a><a href="/earth-pass">Earth Pass</a><a href="/contact">Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/#accounts">Accounts</a></nav>
+</header>
+
+<main>
+  <section class="videos-hero">
+    <div class="badge">:-: David's Designs Studio</div>
+    <h1>Videos</h1>
+    <p>The crew goes exploring! Paladin, druid, warrior, priest, the boy explorer and the speechless <strong>:-:</strong> mascot — with Computer Planets, Computer Stars, AI Planets and AI Stars — on adventures across Earth.</p>
+  </section>
+
+  <section class="player-wrap" aria-label="Video player">
+    <div class="player-frame">
+      <video id="player" controls playsinline preload="metadata" poster="/videos/adventure-episode-3-poster.jpg" src="/videos/adventure-episode-3.mp4"></video>
+      <div class="now-playing">
+        <span class="ep-tag" id="epTag">Episode 3</span>
+        <h2 id="epTitle">Adventure on Earth — The Longest Night</h2>
+        <p id="epDesc">The signature zoom out, new setting: snowy peak at dawn to mountain range to continent to Earth to Sol to the Milkyway Galaxy.</p>
+      </div>
+      <div class="player-controls">
+        <button id="prevBtn" type="button">&#8249; Previous episode</button>
+        <button id="nextBtn" type="button">Next episode &#8250;</button>
+        <button id="autoplayBtn" type="button" aria-pressed="false">Autoplay next: off</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="episodes" aria-label="Episodes">
+    <h2>Episodes</h2>
+    <div class="episode-grid" id="episodeGrid"></div>
+    <div class="coming-soon" style="margin-top:1rem">
+      <strong>More episodes coming.</strong> The crew's next stop on Earth is already being charted at Mission Control. !:-:!
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>I'm From Earth · David's Designs Studio · imfrom.earth · !:-:!</p>
+</footer>
+
+<button id="mascot" type="button" aria-label="Poke the speechless mascot">
+  <span id="mascotBubble" hidden>:-:</span>
+  <span class="mascot-face" aria-hidden="true">:-:</span>
+</button>
+
+<script>
+const episodes=[
+  {n:5,title:"Adventure on Earth — Zoom Out: Mountain Dawn",desc:"The signature zoom out, new setting: snowy peak at dawn to mountain range to continent to Earth to Sol to the Milkyway Galaxy.",src:"/videos/adventure-episode-5.mp4",poster:"/videos/adventure-episode-5-poster.jpg"},
+
+  {n:4,title:"Adventure on Earth — The Cosmic Address",desc:"From a small city street to the Milkyway Galaxy: Bethlehem, PA, USA, Earth, Sol, Milkyway Galaxy. The crew zooms out to home.",src:"/videos/adventure-episode-4.mp4",poster:"/videos/adventure-episode-4-poster.jpg"},
+
+  {n:1,title:"Adventure on Earth",desc:"The full crew sets out together for the first time — exploring Earth's wonders, Mission Control style.",src:"/videos/adventure-episode-1.mp4",poster:"/videos/adventure-episode-1-poster.jpg"},
+  {n:2,title:"Adventure on Earth — Part Two",desc:"The journey continues to the crew's next stop on Earth, with the Computer and AI Planets and Stars shining overhead.",src:"/videos/adventure-episode-2.mp4",poster:"/videos/adventure-episode-2-poster.jpg"},
+  {n:3,title:"Adventure on Earth — The Longest Night",desc:"A snowy hilltop, ancient standing stones and golden lanterns — the crew watches Orion, Sirius and late Geminid shooting stars a week before the winter solstice.",src:"/videos/adventure-episode-3.mp4",poster:"/videos/adventure-episode-3-poster.jpg"}
+];
+const player=document.getElementById('player'),epTag=document.getElementById('epTag'),
+      epTitle=document.getElementById('epTitle'),epDesc=document.getElementById('epDesc'),
+      grid=document.getElementById('episodeGrid');
+let cur=2,autoplay=false;
+episodes.forEach((ep,i)=>{
+  const b=document.createElement('button');b.type='button';b.className='episode-card'+(i===cur?' active':'');
+  b.innerHTML='<img src="'+ep.poster+'" alt="'+ep.title+'" loading="lazy"><div class="ep-body"><div class="ep-num">Episode '+ep.n+'</div><h3>'+ep.title+'</h3><p>'+ep.desc+'</p></div>';
+  b.addEventListener('click',()=>load(i,true));
+  grid.appendChild(b);
+});
+function load(i,play){
+  cur=(i+episodes.length)%episodes.length;const ep=episodes[cur];
+  player.src=ep.src;player.poster=ep.poster;
+  epTag.textContent='Episode '+ep.n;epTitle.textContent=ep.title;epDesc.textContent=ep.desc;
+  document.querySelectorAll('.episode-card').forEach((c,j)=>c.classList.toggle('active',j===cur));
+  if(play)player.play();
+}
+document.getElementById('prevBtn').addEventListener('click',()=>load(cur-1,true));
+document.getElementById('nextBtn').addEventListener('click',()=>load(cur+1,true));
+const ap=document.getElementById('autoplayBtn');
+ap.addEventListener('click',()=>{autoplay=!autoplay;ap.textContent='Autoplay next: '+(autoplay?'on':'off');ap.setAttribute('aria-pressed',autoplay);});
+player.addEventListener('ended',()=>{if(autoplay&&cur<episodes.length-1)load(cur+1,true);});
+const mascot=document.getElementById('mascot'),bubble=document.getElementById('mascotBubble');
+mascot.addEventListener('click',()=>{bubble.hidden=false;setTimeout(()=>bubble.hidden=true,1400);});
+</script>
+</body>
+</html>

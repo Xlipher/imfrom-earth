@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David Agent — The Original AI · David's Designs Studio</title>
+<meta name="description" content="David :-: AI Agent of David's Designs. Understand, plan, assign The Davids, act, verify, and remember. Free design for the free people of Earth.">
+<link rel="stylesheet" href="/style.css">
+<style>
+.shell{max-width:1120px;margin:0 auto;padding:1rem;text-align:center}
+.face{font-size:clamp(5rem,18vw,10rem);font-weight:950;color:#f5c542;line-height:1;text-shadow:0 0 42px rgba(245,197,66,.45);margin:1rem 0 0}
+.tag{display:inline-block;border:1px solid #f5c542;border-radius:999px;padding:.2rem .9rem;font-weight:850;color:#ffe08a}
+.status-row{display:flex;gap:.55rem;flex-wrap:wrap;justify-content:center;margin:1rem auto}
+.status-chip{border:1px solid var(--line);border-radius:999px;padding:.38rem .8rem;font-weight:800;background:rgba(255,255,255,.04)}
+.status-chip strong{color:#ffe08a}
+.agent{max-width:900px;margin:1.4rem auto;text-align:left;background:linear-gradient(160deg,rgba(245,197,66,.14),rgba(255,255,255,.04));border:2px solid #f5c542;border-radius:24px;padding:1.3rem;box-shadow:0 0 36px rgba(245,197,66,.18)}
+.agent h2,.memory h2{border:0;padding:0;margin:.2rem 0;color:#ffe08a}
+.agent textarea{width:100%;box-sizing:border-box;min-height:7rem;resize:vertical;font:inherit}
+.agent-controls{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.7rem}
+.agent-controls select{font:inherit}
+.brain-controls{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;margin-top:.8rem}
+.brain-controls label{display:flex;gap:.4rem;align-items:center;font-weight:780}
+.brain-controls select{font:inherit}
+.prompts{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem}
+.prompts button,.mini-button{cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:.4rem .85rem;font-weight:780}
+.prompts button:hover,.mini-button:hover{border-color:#f5c542;color:#ffe08a}
+.brain-row{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}
+.brain-row p{margin:0;flex:1;min-width:240px}
+#david-output{margin-top:1.1rem;background:rgba(0,0,0,.24);border:1px solid var(--line);border-radius:18px;padding:1rem}
+#david-output h3{color:#ffe08a;margin:1.1rem 0 .45rem}
+.result-head{display:flex;gap:.5rem;flex-wrap:wrap}
+.mode-chip,.brain-chip{border-radius:999px;padding:.25rem .7rem;font-weight:900;font-size:.88rem}
+.mode-chip{background:#f5c542;color:#171106}
+.brain-chip{border:1px solid var(--line)}
+.david-answer{font-size:1.22rem;font-weight:780;line-height:1.55;white-space:pre-wrap}
+.crew-chips,.action-row,.tool-row{display:flex;gap:.5rem;flex-wrap:wrap}
+.crew-chip{border:1px solid #f5c542;color:#ffe08a;border-radius:999px;padding:.35rem .75rem;font-weight:850}
+.mission-checklist{line-height:1.55;padding-left:1.4rem}
+.mission-checklist li{margin:.45rem 0}
+.mission-checklist label{display:flex;gap:.55rem;align-items:flex-start;cursor:pointer}
+.mission-checklist input{margin-top:.28rem;transform:scale(1.15)}
+.action-link{border:1px solid var(--line);border-radius:999px;padding:.45rem .85rem;font-weight:850;text-decoration:none}
+.action-link:hover{border-color:#f5c542;color:#ffe08a}
+.tool-row{margin-top:1rem}
+.loop{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.7rem;max-width:980px;margin:1.2rem auto;text-align:left}
+.loop-step{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:.9rem}
+.loop-step strong{display:block;color:#ffe08a;font-size:1.05rem;margin-bottom:.3rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin:1.2rem 0;text-align:left}
+.card,.memory{background:rgba(255,255,255,.04);border:2px solid var(--line);border-radius:18px;padding:1.2rem;margin:0}
+.card h2{border:0;padding:0;margin:.2rem 0;color:#ffe08a;font-size:1.45rem}
+.card p{line-height:1.6;opacity:.94}
+.memory{max-width:900px;margin:1.2rem auto;text-align:left}
+.memory-add{display:flex;gap:.6rem;flex-wrap:wrap}
+.memory-add input{flex:1;min-width:220px}
+#david-memory-list{padding-left:1.2rem;line-height:1.6}
+.memory-item{margin:.45rem 0}
+.memory-item .mini-button{margin-left:.6rem;padding:.18rem .6rem}
+.note{font-size:.94rem;line-height:1.55}
+.toolbelt{max-width:900px;margin:1.2rem auto;text-align:left;background:rgba(255,255,255,.04);border:2px solid var(--line);border-radius:18px;padding:1.2rem}
+.toolbelt h2{border:0;padding:0;margin:.2rem 0;color:#ffe08a}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.7rem;margin-top:1rem}
+.tool-card{border:1px solid var(--line);border-radius:14px;padding:.85rem;background:rgba(0,0,0,.18)}
+.tool-card strong{display:block;color:#ffe08a;margin-bottom:.3rem}
+.tool-card p{margin:.25rem 0;line-height:1.45}
+.tool-badge{display:inline-block;border:1px solid #f5c542;border-radius:999px;padding:.12rem .55rem;font-size:.8rem;font-weight:850;color:#ffe08a}
+.tool-log{line-height:1.55;padding-left:1.2rem}
+.approval-card{border:2px solid #f5c542;border-radius:16px;padding:1rem;margin:.8rem 0;background:rgba(245,197,66,.09)}
+.approval-card h4{margin:.1rem 0 .5rem;color:#ffe08a;font-size:1.1rem}
+.approval-card p{line-height:1.55;white-space:pre-wrap}
+.approval-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+.approval-status{font-weight:850}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="badge" aria-hidden="true">:■:</span> David's Designs · ImFrom.Dev</a>
+  <nav class="hotbar" aria-label="Hotbar"><a href="/">Home</a><a href="/about">About</a><a href="/earthfeed">Earthfeed</a><a href="/explore">Explore</a><a href="/games">Games</a><a href="/atom">Atom Game</a><a href="/mmorpg">2D MMORPG</a><a href="/worlds">Worlds</a><a href="/profiles">Profiles</a><a href="/images">Images</a><a href="/videos">Videos</a><a href="/cosmic-address">Cosmic Address</a><a href="/ui">UI</a><a href="/davids">The Davids</a><a href="/david">David Agent</a><a href="/council">Council</a><a href="/davidai">Davidai</a><a href="/missions">Missions</a><a href="/founding-developers">Founding Developers</a><a href="/mission-log-001">Mission Log #001</a><a href="/earth-pass">Earth Pass</a><a href="/contact">Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/#accounts">Accounts</a></nav>
+</header>
+<main class="shell">
+  <p class="kicker">DAVID'S DESIGNS STUDIO · AI AGENT</p>
+  <div class="face" aria-hidden="true">:-:</div>
+  <h1>David</h1>
+  <span class="tag">AI Agent · The Original AI</span>
+  <p class="lede" style="margin:1.1rem auto">David works the Muse way: understand the real request, prepare before asking, plan the work, assign The Davids, act with the tools he has, verify the result, and remember what matters.</p>
+  <p><strong>David's Designs — Free design for the free people of Earth.</strong></p>
+  <p class="note">Bethlehem, PA, USA, Earth, Sol, Milkyway Galaxy</p>
+
+  <div class="status-row" aria-label="David Agent status">
+    <span class="status-chip"><strong>Agent</strong> online</span>
+    <span class="status-chip"><strong>Crew</strong> six Groq brains</span>
+    <span class="status-chip"><strong>Memory</strong> this browser</span>
+    <span class="status-chip"><strong>Tools</strong> website</span>
+    <span class="status-chip"><strong>Cost</strong> free</span>
+  </div>
+
+  <section class="agent" aria-labelledby="agent-title">
+    <h2 id="agent-title">Give David a mission</h2>
+    <p class="note">Ask a question, order a build, demand a challenge, request research, or tell David to remember something. He will classify the mission, assign the right Davids, make a checklist, and prepare actions.</p>
+    <form id="david-agent-form">
+      <label for="david-task"><strong>Mission</strong></label>
+      <textarea id="david-task" placeholder="Example: Build a new game planet where Earthlings race around Saturn…" autocomplete="off"></textarea>
+      <div class="agent-controls">
+        <label for="david-mode"><strong>Mode</strong></label>
+        <select id="david-mode">
+          <option value="auto">Auto — David decides</option>
+          <option value="answer">Answer</option>
+          <option value="build">Build</option>
+          <option value="research">Research</option>
+          <option value="plan">Plan</option>
+          <option value="challenge">Challenge</option>
+          <option value="simplify">Simplify</option>
+          <option value="data">Data</option>
+        </select>
+        <button class="btn gold" type="submit">Run David :-:</button>
+      </div>
+      <div class="brain-controls">
+        <label for="david-brain-mode">Brain
+          <select id="david-brain-mode">
+            <option value="auto">Auto — full brain first</option>
+            <option value="cloud">Full cloud brain</option>
+            <option value="on-device">On-device only</option>
+            <option value="free-core">Free Core only</option>
+          </select>
+        </label>
+        <label for="david-share-memory">
+          <input id="david-share-memory" type="checkbox">
+          Share David Memory with cloud brain
+        </label>
+      </div>
+    </form>
+    <div class="prompts" aria-label="Example missions">
+      <button type="button" data-david-task="Build a new game planet for I'm From Earth" data-david-mode="build">Build a game planet</button>
+      <button type="button" data-david-task="Mission: Get the word out about ImFrom.Earth. Find places where we can advertise for free. ImFrom.Dev will be the main link to advertise." data-david-mode="research">Free advertising mission</button>
+      <button type="button" data-david-task="Challenge my plan to make every Earthling their own webpage" data-david-mode="challenge">Demon David, challenge it</button>
+      <button type="button" data-david-task="Remember the Designer wants free design for the free people of Earth" data-david-mode="auto">Remember the mission</button>
+      <button type="button" data-david-task="Use your tools: how many Earthlings have joined, and what is the latest Earthfeed post?" data-david-mode="data">Check site + Earthfeed</button>
+      <button type="button" data-david-task="Use your tools to read the public profile for DavidLeeMoyerJr" data-david-mode="data">Read Earthling #1</button>
+      <button type="button" data-david-task="Prepare an Earthfeed post that says: Hello Earthlings, David Agent now has website tools. :-:" data-david-mode="build">Prepare Earthfeed post</button>
+      <button type="button" data-david-task="Calculate 2026 + 34 * 2" data-david-mode="data">Calculate</button>
+      <button type="button" data-david-task="Do you work equal to Muse?" data-david-mode="answer">Equal to Muse?</button>
+    </div>
+    <div class="brain-row">
+      <p><strong>Brain:</strong> <span id="david-brain-status">Checking full brain, Free Core, and on-device AI…</span></p>
+      <button class="btn" id="david-wake-brain" type="button" hidden>Wake on-device brain</button>
+    </div>
+    <div id="david-output" aria-live="polite" hidden></div>
+    <p class="note">Full-brain missions are sent to David's connected Groq model. David can use read-only website tools directly; posts, deletions, profile changes, navigation, and browser memories appear as approval cards and do not happen until you approve the exact action. David Memory is not shared with a cloud brain unless you tick the box above.</p>
+  </section>
+
+  <section class="toolbelt" aria-labelledby="tools-title">
+    <h2 id="tools-title">David's Website Tools</h2>
+    <p class="note" id="david-tools-status">Checking David's toolbelt…</p>
+    <p class="note"><strong>Approval rule:</strong> David can read the site, Earthfeed, profiles, Wikipedia, and public pages directly. Anything that posts, deletes, changes a profile, navigates, or saves a memory waits for your approval.</p>
+    <div class="tool-grid" id="david-tool-list"></div>
+  </section>
+
+  <section aria-labelledby="loop-title">
+    <h2 id="loop-title">How David works</h2>
+    <div class="loop">
+      <div class="loop-step"><strong>1 · Understand</strong>Find the real outcome behind the words.</div>
+      <div class="loop-step"><strong>2 · Prepare</strong>Check what is known before asking questions.</div>
+      <div class="loop-step"><strong>3 · Plan</strong>Turn the mission into visible steps.</div>
+      <div class="loop-step"><strong>4 · Assign</strong>Send each part to the right David.</div>
+      <div class="loop-step"><strong>5 · Act</strong>Use website tools; get approval before changes.</div>
+      <div class="loop-step"><strong>6 · Verify</strong>Check the result before calling it done.</div>
+      <div class="loop-step"><strong>7 · Remember</strong>Keep durable facts for the next mission.</div>
+    </div>
+  </section>
+
+  <section class="memory" aria-labelledby="memory-title">
+    <h2 id="memory-title">David Memory</h2>
+    <p class="note">Tell David “Remember …” in a mission, or add a memory here. It stays in this browser on this device.</p>
+    <div class="memory-add">
+      <input id="david-memory-input" type="text" placeholder="Something David should remember…" aria-label="Something David should remember">
+      <button class="btn gold" id="david-add-memory" type="button">Remember</button>
+    </div>
+    <p id="david-memory-empty" class="note">No memories saved in this browser yet.</p>
+    <ul id="david-memory-list"></ul>
+  </section>
+
+  <div class="grid">
+    <article class="card">
+      <h2>The Mission</h2>
+      <p>Get the word out about ImFrom.Earth — for free, with ImFrom.Dev as the main advertised link. A home on the internet for every Earthling, where each person can have their own webpage and their own cosmic address.</p>
+    </article>
+    <article class="card">
+      <h2>The Crew</h2>
+      <p>David leads five more Davids: Demon challenges, Demolition rebuilds, Dumb simplifies, Data Driven checks, and David Does ships. All six have Groq brains and website tools. Six AIs, six jobs, one Designer.</p>
+      <p><a href="/davids">Meet The Davids →</a> · <a href="/council">Convene the Council →</a></p>
+    </article>
+    <article class="card">
+      <h2>The Brain + Tools</h2>
+      <p>All six Davids share the Groq full-brain route and can call real I'm From Earth tools: site status, site search, Earthfeed, profiles, cosmic addresses, Wikipedia, and public pages. Changes require your approval first.</p>
+    </article>
+  </div>
+
+  <p>Created by <strong>Designer David Lee Moyer Jr</strong> — Lead Founder, ImFrom.Earth &amp; ImFrom.Dev.<br>Built with Muse, ship's builder. !:-:!</p>
+</main>
+<footer><p>David Agent :-: · David's Designs — Free design for the free people of Earth · :■:</p></footer>
+<script src="/david-agent.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Control UI — ImFrom.Dev · David's Designs Studio</title>
+<meta name="description" content="The ImFrom.Dev user interface: Mission Control for civilian developers and Earthlings.">
+<link rel="stylesheet" href="/style.css">
+<style>
+.ui-shell{max-width:1180px;margin:0 auto;padding:1rem}
+.ui-top{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between}
+.ui-title{font-size:clamp(1.8rem,5vw,3rem);margin:.2rem 0;text-transform:uppercase}
+.ui-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:1rem 0}
+.ui-card{background:rgba(255,255,255,.04);border:2px solid var(--line);border-radius:18px;padding:1.1rem}
+.ui-card h3{margin:.2rem 0;color:#ffe08a}
+.ui-card p{line-height:1.55;opacity:.92}
+.ui-stat{font-size:2.2rem;font-weight:900;color:#f5c542}
+.ui-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.ui-tab{cursor:pointer;border:2px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:.55rem 1rem;font-weight:700}
+.ui-tab[aria-selected="true"]{background:#f5c542;color:#111;border-color:#f5c542}
+.ui-panel{display:none}.ui-panel.active{display:block}
+.ui-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.ui-input{flex:1;min-width:180px;padding:.7rem .9rem;border-radius:12px;border:2px solid var(--line);background:rgba(0,0,0,.35);color:inherit}
+#uiFeed{list-style:none;padding:0;margin:.8rem 0}
+#uiFeed li{border:1px solid var(--line);border-radius:14px;padding:.8rem;margin:.5rem 0;background:rgba(255,255,255,.03)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="badge" aria-hidden="true">:■:</span> David's Designs · ImFrom.Dev</a>
+  <nav class="hotbar" aria-label="Hotbar"><a href="/">Home</a><a href="/about">About</a><a href="/earthfeed">Earthfeed</a><a href="/explore">Explore</a><a href="/games">Games</a><a href="/atom">Atom Game</a><a href="/mmorpg">2D MMORPG</a><a href="/worlds">Worlds</a><a href="/profiles">Profiles</a><a href="/images">Images</a><a href="/videos">Videos</a><a href="/cosmic-address">Cosmic Address</a><a href="/ui">UI</a><a href="/davids">The Davids</a><a href="/david">David Agent</a><a href="/council">Council</a><a href="/davidai">Davidai</a><a href="/missions">Missions</a><a href="/founding-developers">Founding Developers</a><a href="/mission-log-001">Mission Log #001</a><a href="/earth-pass">Earth Pass</a><a href="/contact">Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/#accounts">Accounts</a></nav>
+</header>
+<main class="ui-shell">
+  <div class="ui-top">
+    <div>
+      <p class="kicker">IM FROM DEVELOPMENT · FOR ALL CIVILIAN DEVELOPERS</p>
+      <h1 class="ui-title">Mission Control UI</h1>
+      <p>Designer David Lee Moyer Jr · Lead Founder · ImFrom.Earth &amp; ImFrom.Dev</p>
+    </div>
+    <div class="badge">:-: :■: !:-:!</div>
+  </div>
+
+  <div class="ui-grid">
+    <section class="ui-card"><div class="ui-stat" id="uiCount">…</div><h3>Registered Earthlings</h3><p>Live from the database.</p></section>
+    <section class="ui-card"><div class="ui-stat">5</div><h3>Episodes</h3><p>Adventure on Earth, zoom-out signature.</p><p><a href="/videos">Watch →</a></p></section>
+    <section class="ui-card"><div class="ui-stat">27</div><h3>Gallery Pictures</h3><p>Crew, Computer Planets, AI Stars.</p><p><a href="/images">View →</a></p></section>
+    <section class="ui-card"><div class="ui-stat">$0</div><h3>Free Mode</h3><p>All services free, minus domains already owned.</p></section>
+  </div>
+
+  <div class="ui-tabs" role="tablist">
+    <button class="ui-tab" role="tab" aria-selected="true" data-panel="panel-feed">Earthfeed</button>
+    <button class="ui-tab" role="tab" aria-selected="false" data-panel="panel-address">Cosmic Address</button>
+    <button class="ui-tab" role="tab" aria-selected="false" data-panel="panel-domains">Domains</button>
+    <button class="ui-tab" role="tab" aria-selected="false" data-panel="panel-crew">Crew</button>
+  </div>
+
+  <section class="ui-panel active" id="panel-feed">
+    <div class="ui-card">
+      <h3>Earthfeed — say hi from where you are</h3>
+      <ul id="uiFeed"><li>Loading posts…</li></ul>
+      <p><a class="btn gold" href="/earthfeed">Open Earthfeed</a></p>
+    </div>
+  </section>
+
+  <section class="ui-panel" id="panel-address">
+    <div class="ui-card">
+      <h3>Cosmic Address builder</h3>
+      <div class="ui-row">
+        <input class="ui-input" id="uiCity" placeholder="City" value="Bethlehem">
+        <input class="ui-input" id="uiRegion" placeholder="Region" value="PA">
+        <input class="ui-input" id="uiCountry" placeholder="Country" value="USA">
+      </div>
+      <p class="ui-stat" id="uiAddress" style="font-size:1.3rem"></p>
+      <p><a href="/cosmic-address">Full builder →</a></p>
+    </div>
+  </section>
+
+  <section class="ui-panel" id="panel-domains">
+    <div class="ui-grid">
+      <article class="ui-card"><h3>ImFrom.Earth</h3><p>Im From Earth — for all civilians. Flagship, GoDaddy recovery in progress. Appraised $1,267.</p></article>
+      <article class="ui-card"><h3>ImFrom.Dev</h3><p>Im From Development — for all civilian developers. Testing ground, live now.</p></article>
+      <article class="ui-card"><h3>DavidsDesigns.xyz</h3><p>Studio domain, owned. Expires Jun 8, 2027.</p></article>
+      <article class="ui-card"><h3>UrFrom.Earth</h3><p>WordPress home, content incorporated.</p></article>
+    </div>
+  </section>
+
+  <section class="ui-panel" id="panel-crew">
+    <div class="ui-grid">
+      <article class="ui-card"><h3>Paladin · Druid · Warrior · Priest</h3><p>The crew, plus boy explorer and the speechless :-: mascot.</p></article>
+      <article class="ui-card"><h3>Computer Planets &amp; Stars</h3><p>AI Planets, AI Stars — friendly glowing companions.</p></article>
+      <article class="ui-card"><h3>Founding Developers</h3><p>Seats #2–#5 open. Gift the mission, claim the seat.</p><p><a href="/founding-developers">Seats →</a></p></article>
+    </div>
+  </section>
+</main>
+<footer><p>I'm From Earth · David's Designs Studio · Free mode · !:-:! :■:</p></footer>
+<script>
+document.querySelectorAll('.ui-tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.ui-tab').forEach(x=>x.setAttribute('aria-selected','false'));
+  t.setAttribute('aria-selected','true');
+  document.querySelectorAll('.ui-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById(t.dataset.panel).classList.add('active');
+}));
+fetch('/api/count').then(r=>r.json()).then(d=>{document.getElementById('uiCount').textContent=d.count;}).catch(()=>{document.getElementById('uiCount').textContent='—';});
+fetch('/api/posts').then(r=>r.json()).then(d=>{
+  const ul=document.getElementById('uiFeed'); ul.innerHTML='';
+  (d.posts||[]).slice(0,5).forEach(p=>{const li=document.createElement('li');
+    li.textContent='@'+p.username+' — '+p.body+(p.location?' · '+p.location:''); ul.appendChild(li);});
+  if(!ul.children.length) ul.innerHTML='<li>No posts yet — be the first Earthling voice.</li>';
+}).catch(()=>{document.getElementById('uiFeed').innerHTML='<li>Feed unavailable right now.</li>';});
+function addr(){const v=id=>document.getElementById(id).value.trim();
+  document.getElementById('uiAddress').textContent=[v('uiCity'),v('uiRegion'),v('uiCountry'),'Earth','Sol','Milkyway Galaxy'].filter(Boolean).join(', ');}
+['uiCity','uiRegion','uiCountry'].forEach(id=>document.getElementById(id).addEventListener('input',addr)); addr();
+</script>
+</body>
+</html>

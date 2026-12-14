@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Planets + aiDavid Planets — Atom UI · ImFrom.Dev</title>
+<meta name="description" content="Travel as an atom to game planets and aiDavid planets. Every game is its own world, every aiDavid is his own planet. Enter and play.">
+<link rel="stylesheet" href="/style.css">
+<style>
+.shell{max-width:1020px;margin:0 auto;padding:1rem;text-align:center}
+#space{width:100%;height:auto;display:block;border-radius:18px;border:2px solid var(--line);background:#050914;touch-action:none;cursor:pointer}
+.hud{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin:.8rem 0;font-weight:700}
+.hud span{border:2px solid var(--line);border-radius:999px;padding:.4rem .9rem}
+#enter{display:none;margin:.8rem auto}
+.planet-links{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:.7rem auto;max-width:900px}
+.planet-links a{border:1px solid var(--line);border-radius:999px;padding:.4rem .95rem;font-weight:800;text-decoration:none;color:var(--ink)}
+.planet-links a:hover{border-color:#f5c542;color:#ffe08a}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="badge" aria-hidden="true">:■:</span> David's Designs · ImFrom.Dev</a>
+  <nav class="hotbar" aria-label="Hotbar"><a href="/">Home</a><a href="/about">About</a><a href="/earthfeed">Earthfeed</a><a href="/explore">Explore</a><a href="/games">Games</a><a href="/atom">Atom Game</a><a href="/mmorpg">2D MMORPG</a><a href="/worlds">Worlds</a><a href="/profiles">Profiles</a><a href="/images">Images</a><a href="/videos">Videos</a><a href="/cosmic-address">Cosmic Address</a><a href="/ui">UI</a><a href="/davids">The Davids</a><a href="/david">David Agent</a><a href="/council">Council</a><a href="/davidai">Davidai</a><a href="/missions">Missions</a><a href="/founding-developers">Founding Developers</a><a href="/mission-log-001">Mission Log #001</a><a href="/earth-pass">Earth Pass</a><a href="/contact">Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/#accounts">Accounts</a></nav>
+</header>
+<main class="shell">
+  <p class="kicker">ATOM UI · EVERY GAME IS ITS OWN WORLD · EVERY aiDavid IS HIS OWN PLANET</p>
+  <h1>Game Planets</h1>
+  <p>You are an atom. Travel to a game planet, enter its world, and start playing — or fly south to the <strong>aiDavid Galaxy</strong> and enter an aiDavid's planet — all six now have Groq brains + website tools, and they meet in the <a href="/council">Six Davids Council</a>. Arrow keys / WASD or tap a planet to fly there.</p>
+  <div class="hud"><span>⚛ Atom</span><span id="hudNear">Drifting in space</span><span id="hudWorlds">Worlds entered 0</span></div>
+  <canvas id="space" width="960" height="900" aria-label="Game Planets and aiDavid Planets atom interface"></canvas>
+  <p><a class="btn gold" id="enter" href="#">Enter world →</a></p>
+  <h2 style="border:0;padding:0">🪐 The aiDavid Planets</h2>
+  <nav class="planet-links" aria-label="aiDavid planets">
+    <a href="/david">:-: David</a>
+    <a href="/demon-david">&gt;:■:&lt; Demon David</a>
+    <a href="/demolition-david">:■:💥 Demolition David</a>
+    <a href="/dumb-david">:-? Dumb David</a>
+    <a href="/data-driven-david">:■: Data Driven David</a>
+    <a href="/david-does">:■:🔧 David Does</a>
+  </nav>
+  <p>Six AIs, six planets, one Designer. New games become new planets. The universe grows. !:-:!</p>
+</main>
+<footer><p>Game Planets · I'm From Earth · David's Designs Studio · :■:</p></footer>
+<script>
+const c=document.getElementById('space'),x=c.getContext('2d'),W=c.width,H=c.height;
+const worlds=[
+ {n:'Atom Traveler',tag:'Playable now',x:480,y:240,r:54,col:'#3a86ff',href:'/atom',live:true,face:'⚛'},
+ {n:'Earth Dash',tag:'Workshop',x:160,y:130,r:36,col:'#2a9d8f',href:'/games'},
+ {n:'Orbital Friends',tag:'Workshop',x:800,y:130,r:38,col:'#e76f51',href:'/games'},
+ {n:'GeoGuess Live',tag:'Workshop',x:170,y:360,r:34,col:'#e9c46a',href:'/games'},
+ {n:'Earthfeed World',tag:'Social world',x:790,y:360,r:40,col:'#9b5de5',href:'/earthfeed',live:true},
+ {n:'Videos World',tag:'Episodes 1–5',x:480,y:80,r:28,col:'#f15bb5',href:'/videos',live:true},
+ {n:'Images World',tag:'28 pictures',x:480,y:420,r:28,col:'#00bbf9',href:'/images',live:true},
+ {n:'David',tag:'The Original AI',x:170,y:620,r:42,col:'#f5c542',href:'/david',live:true,face:':-:'},
+ {n:'Demon David',tag:'The Challenger',x:480,y:620,r:42,col:'#e63946',href:'/demon-david',live:true,face:'>:■:<'},
+ {n:'Demolition David',tag:'The Breaker-Builder',x:790,y:620,r:42,col:'#fb8500',href:'/demolition-david',live:true,face:':■:💥'},
+ {n:'Dumb David',tag:'The Simple One',x:170,y:775,r:42,col:'#7ee2a8',href:'/dumb-david',live:true,face:':-?'},
+ {n:'Data Driven David',tag:'World Class AI — For Free',x:480,y:775,r:42,col:'#00bbf9',href:'/data-driven-david',live:true,face:':■:'},
+ {n:'David Does',tag:'Worker AI',x:790,y:775,r:42,col:'#57cc99',href:'/david-does',live:true,face:':■:🔧'}];
+let atom={x:480,y:500,vx:0,vy:0},target=null,keys={},near=null,entered=new Set();
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;
+ if(['arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault();});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+c.addEventListener('pointerdown',e=>{const r=c.getBoundingClientRect();
+ const px=(e.clientX-r.left)*W/r.width,py=(e.clientY-r.top)*H/r.height;
+ target=worlds.find(w=>Math.hypot(w.x-px,w.y-py)<w.r+24)||{x:px,y:py};});
+function step(){
+ const a=.24;
+ if(keys.arrowleft||keys.a)atom.vx-=a; if(keys.arrowright||keys.d)atom.vx+=a;
+ if(keys.arrowup||keys.w)atom.vy-=a; if(keys.arrowdown||keys.s)atom.vy+=a;
+ if(target){const dx=target.x-atom.x,dy=target.y-atom.y,d=Math.hypot(dx,dy);
+   if(d>10){atom.vx+=dx/d*.16;atom.vy+=dy/d*.16;}else target=null;}
+ atom.vx*=.985;atom.vy*=.985;atom.x+=atom.vx;atom.y+=atom.vy;
+ atom.x=Math.max(16,Math.min(W-16,atom.x));atom.y=Math.max(16,Math.min(H-16,atom.y));
+ near=worlds.find(w=>Math.hypot(w.x-atom.x,w.y-atom.y)<w.r+34)||null;
+ const btn=document.getElementById('enter');
+ if(near){document.getElementById('hudNear').textContent='At '+near.n+' — '+near.tag;
+   btn.style.display='inline-block';btn.href=near.href;
+   btn.textContent='Enter '+near.n+' world →';
+   btn.onclick=()=>{entered.add(near.n);
+     document.getElementById('hudWorlds').textContent='Worlds entered '+entered.size;};}
+ else{document.getElementById('hudNear').textContent='Drifting in space';btn.style.display='none';}
+ draw();requestAnimationFrame(step);
+}
+function draw(){
+ x.fillStyle='#050914';x.fillRect(0,0,W,H);
+ for(let i=0;i<170;i++){x.fillStyle='rgba(255,255,255,'+(.2+((i*41)%75)/100)+')';
+   x.fillRect((i*179)%W,(i*101)%H,2,2);}
+ x.strokeStyle='rgba(245,197,66,.35)';x.setLineDash([8,8]);x.beginPath();
+ x.moveTo(40,525);x.lineTo(W-40,525);x.stroke();x.setLineDash([]);
+ x.fillStyle='#f5c542';x.font='900 20px system-ui';x.textAlign='center';
+ x.fillText('🪐 aiDavid GALAXY — SIX AIs · SIX PLANETS · ONE DESIGNER',W/2,555);
+ worlds.forEach(w=>{
+   x.strokeStyle=near===w?'rgba(245,197,66,.95)':'rgba(245,197,66,.22)';x.lineWidth=near===w?3:1;
+   x.beginPath();x.arc(w.x,w.y,w.r+24,0,7);x.stroke();x.lineWidth=1;
+   const g=x.createRadialGradient(w.x-w.r/3,w.y-w.r/3,4,w.x,w.y,w.r);
+   g.addColorStop(0,'#ffffff');g.addColorStop(.3,w.col);g.addColorStop(1,'#0b1026');
+   x.fillStyle=g;x.beginPath();x.arc(w.x,w.y,w.r,0,7);x.fill();
+   if(w.face){x.fillStyle='#111';x.textAlign='center';
+     x.font='900 '+(w.face.length>4?15:19)+'px system-ui';
+     x.fillText(w.face,w.x,w.y+6);}
+   x.fillStyle='#f5c542';x.font='bold 16px system-ui';x.textAlign='center';
+   x.fillText(w.n,w.x,w.y+w.r+44);
+   x.fillStyle=w.live?'#8affc1':'#cfd8ff';x.font='13px system-ui';
+   x.fillText(w.tag,w.x,w.y+w.r+62);});
+ const t=Date.now()/280;
+ x.save();x.translate(atom.x,atom.y);x.strokeStyle='rgba(120,200,255,.85)';
+ for(let i=0;i<3;i++){x.save();x.rotate(i*Math.PI/3+t*.25);
+   x.beginPath();x.ellipse(0,0,22,9,0,0,7);x.stroke();
+   x.fillStyle='#7cc7ff';x.beginPath();
+   x.arc(Math.cos(t*2+i*2.1)*22,Math.sin(t*2+i*2.1)*9,3.5,0,7);x.fill();x.restore();}
+ x.fillStyle='#f5c542';x.beginPath();x.arc(0,0,8,0,7);x.fill();
+ x.fillStyle='#111';x.font='bold 9px system-ui';x.textAlign='center';x.fillText(':-:',0,3);
+ x.restore();
+}
+step();
+</script>
+</body>
+</html>

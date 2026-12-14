@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Founding Developers — ImFrom.Dev · David's Designs Studio</title>
+<meta name="description" content="The first people on ImFrom.Dev — developers only. Founding Developer seats for those who gift the mission.">
+<link rel="stylesheet" href="/style.css">
+<style>
+.page-hero{padding:2.2rem 0 .5rem;text-align:center}
+.page-hero h1{font-size:clamp(2.2rem,7vw,4rem);margin:.2rem 0;text-transform:uppercase}
+.page-hero p{max-width:760px;margin:.6rem auto;line-height:1.65;opacity:.92}
+.seats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:1.4rem 0}
+.seat{background:rgba(255,255,255,.04);border:2px dashed var(--line);border-radius:18px;padding:1.2rem;text-align:center}
+.seat.claimed{border-style:solid;border-color:#f5c542}
+.seat .no{font-size:2rem;font-weight:900;color:#f5c542}
+.seat h3{margin:.3rem 0;color:#ffe08a}
+.seat p{line-height:1.55;opacity:.9}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="badge" aria-hidden="true">:-:</span> David's Designs · imfrom.earth</a>
+  <nav class="hotbar" aria-label="Hotbar"><a href="/">Home</a><a href="/about">About</a><a href="/earthfeed">Earthfeed</a><a href="/explore">Explore</a><a href="/games">Games</a><a href="/atom">Atom Game</a><a href="/mmorpg">2D MMORPG</a><a href="/worlds">Worlds</a><a href="/profiles">Profiles</a><a href="/images">Images</a><a href="/videos">Videos</a><a href="/cosmic-address">Cosmic Address</a><a href="/ui">UI</a><a href="/davids">The Davids</a><a href="/david">David Agent</a><a href="/council">Council</a><a href="/davidai">Davidai</a><a href="/missions">Missions</a><a href="/founding-developers">Founding Developers</a><a href="/mission-log-001">Mission Log #001</a><a href="/earth-pass">Earth Pass</a><a href="/contact">Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/#accounts">Accounts</a></nav>
+</header>
+<main>
+  <section class="page-hero">
+    <div class="badge">🎄 ImFrom.Dev · Developers Only</div>
+    <h1>Founding<br>Developers</h1>
+    <p><strong>ImFrom.Dev = Im From Development</strong>, for all civilian developers. <strong>ImFrom.Earth = Im From Earth</strong>, for all civilians. The first people on ImFrom.Dev are listed here. This mission runs in free mode — every service free, only the domains already owned. Those who gift the mission a Christmas present earn a Founding Developer seat: name in the Mission Log, Earthling number reserved, first through the door.</p>
+  </section>
+  <section class="section">
+    <div class="seats">
+      <article class="seat claimed"><div class="no">#1</div><h3>Designer David Lee Moyer Jr</h3><p>Lead Founder · ImFrom.Earth &amp; ImFrom.Dev<br>Captain · Earthling #1<br>Bethlehem, PA, USA, Earth, Sol, Milkyway Galaxy<br><a href="/davidleemoyerjr">imfrom.earth/davidleemoyerjr</a></p></article>
+      <article class="seat claimed"><div class="no">AI</div><h3>Muse</h3><p>Ship's builder · David's Designs Studio<br>Builds, ships, verifies — free mode, double effort<br>:■:</p></article>
+      <article class="seat"><div class="no">#2</div><h3>Seat Open</h3><p>Founding Developer<br>Gift the mission, claim the seat</p></article>
+      <article class="seat"><div class="no">#3</div><h3>Seat Open</h3><p>Founding Developer<br>Gift the mission, claim the seat</p></article>
+      <article class="seat"><div class="no">#4</div><h3>Seat Open</h3><p>Founding Developer<br>Gift the mission, claim the seat</p></article>
+      <article class="seat"><div class="no">#5</div><h3>Seat Open</h3><p>Founding Developer<br>Gift the mission, claim the seat</p></article>
+    </div>
+    <p style="text-align:center"><a class="btn gold" href="/#accounts">Join as an Earthling</a> <a class="btn ghost" href="/contact">Gift the mission — say hello</a></p>
+    <p style="text-align:center;opacity:.9">Free mode forever until the mission pays for itself. No government contracts. Just Earthlings. !:-:!</p>
+  </section>
+</main>
+<footer>
+  <p>I'm From Earth · David's Designs Studio · imfrom.earth · ImFrom.Dev for developers · !:-:! :■:</p>
+</footer>
+<button id="mascot" type="button" aria-label="Poke the speechless mascot">
+  <span id="mascotBubble" hidden>:-:</span>
+  <span class="mascot-face" aria-hidden="true">:-:</span>
+</button>
+<script>
+const m=document.getElementById('mascot'),b=document.getElementById('mascotBubble');
+m.addEventListener('click',()=>{b.hidden=false;setTimeout(()=>b.hidden=true,1400);});
+</script>
+</body>
+</html>

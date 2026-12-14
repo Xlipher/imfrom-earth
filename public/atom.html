@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atom Traveler — ImFrom.Dev · David's Designs Studio</title>
+<meta name="description" content="Travel as an atom around Earth and to other planets. A free ImFrom.Earth game.">
+<link rel="stylesheet" href="/style.css">
+<style>
+.game-shell{max-width:980px;margin:0 auto;padding:1rem;text-align:center}
+#game{width:100%;height:auto;display:block;border-radius:18px;border:2px solid var(--line);background:#050914;touch-action:none}
+.hud{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin:.8rem 0;font-weight:700}
+.hud span{border:2px solid var(--line);border-radius:999px;padding:.4rem .9rem}
+.pad{display:grid;grid-template-columns:repeat(3,64px);gap:.4rem;justify-content:center;margin:.6rem auto}
+.pad button{height:52px;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.05);color:inherit;font-size:1.2rem;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="badge" aria-hidden="true">:■:</span> David's Designs · ImFrom.Dev</a>
+  <nav class="hotbar" aria-label="Hotbar"><a href="/">Home</a><a href="/about">About</a><a href="/earthfeed">Earthfeed</a><a href="/explore">Explore</a><a href="/games">Games</a><a href="/atom">Atom Game</a><a href="/mmorpg">2D MMORPG</a><a href="/worlds">Worlds</a><a href="/profiles">Profiles</a><a href="/images">Images</a><a href="/videos">Videos</a><a href="/cosmic-address">Cosmic Address</a><a href="/ui">UI</a><a href="/davids">The Davids</a><a href="/david">David Agent</a><a href="/council">Council</a><a href="/davidai">Davidai</a><a href="/missions">Missions</a><a href="/founding-developers">Founding Developers</a><a href="/mission-log-001">Mission Log #001</a><a href="/earth-pass">Earth Pass</a><a href="/contact">Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/#accounts">Accounts</a></nav>
+</header>
+<main class="game-shell">
+  <p class="kicker">IM FROM EARTH · FREE GAME</p>
+  <h1>Atom Traveler</h1>
+  <p>You are an atom. Drift around Earth, collect starlight, and ride the zoom out to other planets. Arrow keys / WASD, or tap the pad. Reach a planet to land.</p>
+  <div class="hud">
+    <span>⚛ Atom</span><span id="hudPlace">Orbiting Earth</span><span id="hudStars">★ 0</span><span id="hudPlanets">Planets 0/7</span>
+  </div>
+  <canvas id="game" width="920" height="560" aria-label="Atom Traveler game canvas"></canvas>
+  <div class="pad" aria-label="Touch controls">
+    <span></span><button data-k="up" aria-label="Up">↑</button><span></span>
+    <button data-k="left" aria-label="Left">←</button><button data-k="down" aria-label="Down">↓</button><button data-k="right" aria-label="Right">→</button>
+  </div>
+  <p><button class="btn gold" id="reset" type="button">Restart journey</button></p>
+  <p>Bethlehem, PA, USA, Earth, Sol, Milkyway Galaxy — now go further. !:-:!</p>
+</main>
+<footer><p>Atom Traveler · I'm From Earth · David's Designs Studio · :■:</p></footer>
+<script>
+const c=document.getElementById('game'),x=c.getContext('2d');
+const W=c.width,H=c.height;
+const planets=[
+ {n:'Mercury',x:110,y:90,r:22,col:'#b8a89a'},{n:'Venus',x:250,y:150,r:30,col:'#e8c07a'},
+ {n:'Earth',x:460,y:300,r:52,col:'#3a86ff'},{n:'Mars',x:660,y:170,r:28,col:'#e76f51'},
+ {n:'Jupiter',x:800,y:330,r:46,col:'#d9a05b'},{n:'Saturn',x:650,y:460,r:36,col:'#e9d8a6'},
+ {n:'Neptune',x:180,y:450,r:32,col:'#4361ee'}];
+let atom,stars,visited,keys={},msg='',msgT=0;
+function reset(){atom={x:460,y:210,vx:0,vy:0};visited=new Set(['Earth']);
+ stars=Array.from({length:26},()=>({x:Math.random()*W,y:Math.random()*H,r:2+Math.random()*3,taken:false}));
+ msg='You are an atom, orbiting Earth';msgT=180;hud();}
+function hud(){document.getElementById('hudStars').textContent='★ '+stars.filter(s=>s.taken).length;
+ document.getElementById('hudPlanets').textContent='Planets '+visited.size+'/7';}
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;
+ if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(e.key.toLowerCase()))e.preventDefault();});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+document.querySelectorAll('.pad button').forEach(b=>{
+ const k=b.dataset.k,on=e=>{e.preventDefault();keys[k]=true;},off=()=>keys[k]=false;
+ b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);});
+document.getElementById('reset').onclick=reset;
+function step(){
+ const a=.22;
+ if(keys.arrowleft||keys.a||keys.left)atom.vx-=a;
+ if(keys.arrowright||keys.d||keys.right)atom.vx+=a;
+ if(keys.arrowup||keys.w||keys.up)atom.vy-=a;
+ if(keys.arrowdown||keys.s||keys.down)atom.vy+=a;
+ // gentle gravity toward nearest planet
+ let near=null,nd=1e9;
+ planets.forEach(p=>{const d=Math.hypot(p.x-atom.x,p.y-atom.y);if(d<nd){nd=d;near=p;}});
+ if(near&&nd>near.r+8){atom.vx+=(near.x-atom.x)/nd*.012;atom.vy+=(near.y-atom.y)/nd*.012;}
+ atom.vx*=.985;atom.vy*=.985;atom.x+=atom.vx;atom.y+=atom.vy;
+ atom.x=Math.max(14,Math.min(W-14,atom.x));atom.y=Math.max(14,Math.min(H-14,atom.y));
+ stars.forEach(s=>{if(!s.taken&&Math.hypot(s.x-atom.x,s.y-atom.y)<20){s.taken=true;hud();}});
+ planets.forEach(p=>{if(Math.hypot(p.x-atom.x,p.y-atom.y)<p.r+10){
+   document.getElementById('hudPlace').textContent='At '+p.n;
+   if(!visited.has(p.n)){visited.add(p.n);msg='Landed on '+p.n+'! ('+visited.size+'/7)';msgT=200;hud();
+     if(visited.size===7){msg='All 7 planets visited — Atom Traveler complete! :■:';msgT=400;}}}});
+ draw();requestAnimationFrame(step);
+}
+function draw(){
+ x.fillStyle='#050914';x.fillRect(0,0,W,H);
+ for(let i=0;i<90;i++){x.fillStyle='rgba(255,255,255,'+(.25+((i*37)%70)/100)+')';
+   x.fillRect((i*173)%W,(i*97)%H,2,2);}
+ // orbit rings
+ x.strokeStyle='rgba(245,197,66,.18)';planets.forEach(p=>{x.beginPath();x.arc(p.x,p.y,p.r+26,0,7);x.stroke();});
+ planets.forEach(p=>{
+   const g=x.createRadialGradient(p.x-p.r/3,p.y-p.r/3,4,p.x,p.y,p.r);
+   g.addColorStop(0,'#ffffff');g.addColorStop(.25,p.col);g.addColorStop(1,'#0b1026');
+   x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();
+   if(p.n==='Earth'){x.fillStyle='#2a9d8f';x.beginPath();x.arc(p.x-16,p.y-8,16,0,7);x.arc(p.x+18,p.y+14,12,0,7);x.fill();}
+   if(p.n==='Saturn'){x.strokeStyle='#f5c542';x.lineWidth=5;x.beginPath();x.ellipse(p.x,p.y,p.r+22,12,-.3,0,7);x.stroke();x.lineWidth=1;}
+   x.fillStyle=visited.has(p.n)?'#f5c542':'#fff';x.font='bold 15px system-ui';x.textAlign='center';
+   x.fillText((visited.has(p.n)?'✓ ':'')+p.n,p.x,p.y+p.r+24);});
+ stars.forEach(s=>{if(s.taken)return;x.fillStyle='#ffe08a';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill();});
+ // atom: nucleus + electron orbits
+ const t=Date.now()/280;
+ x.save();x.translate(atom.x,atom.y);
+ x.strokeStyle='rgba(120,200,255,.8)';
+ for(let i=0;i<3;i++){x.save();x.rotate(i*Math.PI/3+t*.25);
+   x.beginPath();x.ellipse(0,0,20,8,0,0,7);x.stroke();
+   const ex=Math.cos(t*2+i*2.1)*20,ey=Math.sin(t*2+i*2.1)*8;
+   x.fillStyle='#7cc7ff';x.beginPath();x.arc(ex,ey,3.5,0,7);x.fill();x.restore();}
+ x.fillStyle='#f5c542';x.beginPath();x.arc(0,0,7,0,7);x.fill();
+ x.fillStyle='#111';x.font='bold 9px system-ui';x.textAlign='center';x.fillText(':-:',0,3);
+ x.restore();
+ if(msgT>0){msgT--;x.fillStyle='rgba(0,0,0,.55)';x.fillRect(W/2-300,18,600,40);
+   x.fillStyle='#ffe08a';x.font='bold 19px system-ui';x.textAlign='center';x.fillText(msg,W/2,45);}
+}
+reset();step();
+</script>
+</body>
+</html>

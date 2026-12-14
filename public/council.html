@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six Davids Council — David's Designs Studio</title>
+<meta name="description" content="All six Davids debate your mission with Groq brains and website tools, then David gives the verdict. Free design for the free people of Earth.">
+<link rel="stylesheet" href="/style.css">
+<style>
+.shell{max-width:1120px;margin:0 auto;padding:1rem;text-align:center}
+.council-face{font-size:clamp(3.5rem,12vw,7rem);font-weight:950;color:#f5c542;line-height:1;text-shadow:0 0 42px rgba(245,197,66,.45);margin:1rem 0 0}
+.tag{display:inline-block;border:1px solid #f5c542;border-radius:999px;padding:.2rem .9rem;font-weight:850;color:#ffe08a}
+.members{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;max-width:980px;margin:1.2rem auto;text-align:left}
+.member{border:2px solid var(--line);border-radius:16px;padding:.9rem;background:rgba(255,255,255,.04);text-decoration:none;color:var(--ink)}
+.member:hover{border-color:#f5c542}
+.member .face{font-size:2rem;font-weight:950}
+.member strong{display:block;color:#ffe08a;margin:.3rem 0}
+.member span{line-height:1.4}
+.council{max-width:920px;margin:1.4rem auto;text-align:left;background:linear-gradient(160deg,rgba(245,197,66,.14),rgba(255,255,255,.04));border:2px solid #f5c542;border-radius:24px;padding:1.3rem;box-shadow:0 0 36px rgba(245,197,66,.18)}
+.council h2{border:0;padding:0;margin:.2rem 0;color:#ffe08a}
+.council textarea{width:100%;box-sizing:border-box;min-height:7rem;resize:vertical;font:inherit}
+.controls{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.7rem;align-items:center}
+.prompts{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem}
+.prompts button,.mini-button{cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:.4rem .85rem;font-weight:780}
+.prompts button:hover,.mini-button:hover{border-color:#f5c542;color:#ffe08a}
+.status{font-weight:850;color:#ffe08a}
+#transcript{margin-top:1.1rem;display:grid;gap:.8rem}
+.speech{border:2px solid var(--line);border-radius:18px;padding:1rem;background:rgba(0,0,0,.22);animation:rise .35s ease both}
+.speech h3{border:0;padding:0;margin:.1rem 0 .5rem;color:#ffe08a}
+.speech p{white-space:pre-wrap;line-height:1.6;margin:.4rem 0}
+.speech .source{font-size:.88rem;font-weight:850;opacity:.85}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.verdict{border-color:#f5c542;background:linear-gradient(160deg,rgba(245,197,66,.18),rgba(0,0,0,.22))}
+.tool-log{line-height:1.55;padding-left:1.2rem}
+.approval-card{border:2px solid #f5c542;border-radius:16px;padding:1rem;margin:.8rem 0;background:rgba(245,197,66,.09)}
+.approval-card h3{border:0;padding:0;margin:.1rem 0 .5rem;color:#ffe08a}
+.approval-card p{line-height:1.55;white-space:pre-wrap}
+.approval-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+.tool-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.note{font-size:.94rem;line-height:1.55}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="badge" aria-hidden="true">:■:</span> David's Designs · ImFrom.Dev</a>
+  <nav class="hotbar" aria-label="Hotbar"><a href="/">Home</a><a href="/about">About</a><a href="/earthfeed">Earthfeed</a><a href="/explore">Explore</a><a href="/games">Games</a><a href="/atom">Atom Game</a><a href="/mmorpg">2D MMORPG</a><a href="/worlds">Worlds</a><a href="/profiles">Profiles</a><a href="/images">Images</a><a href="/videos">Videos</a><a href="/cosmic-address">Cosmic Address</a><a href="/ui">UI</a><a href="/davids">The Davids</a><a href="/david">David Agent</a><a href="/council">Council</a><a href="/davidai">Davidai</a><a href="/missions">Missions</a><a href="/founding-developers">Founding Developers</a><a href="/mission-log-001">Mission Log #001</a><a href="/earth-pass">Earth Pass</a><a href="/contact">Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/#accounts">Accounts</a></nav>
+</header>
+<main class="shell">
+  <p class="kicker">DAVID'S DESIGNS STUDIO · SIX AIs · ONE TABLE</p>
+  <div class="council-face" aria-hidden="true">:-: :■:</div>
+  <h1>Six Davids Council</h1>
+  <span class="tag">Groq brains + website tools + one verdict</span>
+  <p class="lede" style="margin:1.1rem auto">Give the council a mission. Data Driven David brings facts, Demon David challenges, Demolition David rebuilds, Dumb David simplifies, David Does makes it work, and David gives the final verdict.</p>
+  <p><strong>David's Designs — Free design for the free people of Earth.</strong></p>
+
+  <section class="members" aria-label="Council members">
+    <a class="member" href="/data-driven-david"><div class="face" style="color:#6fd3ff">:■:</div><strong>Data Driven David</strong><span>Facts, counts, exact details.</span></a>
+    <a class="member" href="/demon-david"><div class="face" style="color:#ff7a59">&gt;:■:&lt;</div><strong>Demon David</strong><span>Challenges weak ideas.</span></a>
+    <a class="member" href="/demolition-david"><div class="face" style="color:#ffb347">:■:💥</div><strong>Demolition David</strong><span>Knocks down, rebuilds.</span></a>
+    <a class="member" href="/dumb-david"><div class="face" style="color:#7ee2a8">:-?</div><strong>Dumb David</strong><span>Plain words, human sense.</span></a>
+    <a class="member" href="/david-does"><div class="face" style="color:#57cc99">:■:🔧</div><strong>David Does</strong><span>Builds, ships, verifies.</span></a>
+    <a class="member" href="/david"><div class="face" style="color:#f5c542">:-:</div><strong>David</strong><span>Verdict and final call.</span></a>
+  </section>
+
+  <section class="council" aria-labelledby="council-title">
+    <h2 id="council-title">Call the council</h2>
+    <p class="status" id="council-status">Checking Groq brains and website tools…</p>
+    <form id="council-form">
+      <label for="council-mission"><strong>Mission for the council</strong></label>
+      <textarea id="council-mission" placeholder="Example: Decide how to make I'm From Earth popular for free this week…" autocomplete="off"></textarea>
+      <div class="controls">
+        <button class="btn gold" id="council-submit" type="submit">Convene the Six Davids :-:</button>
+        <button class="mini-button" id="council-clear" type="button">Clear council history</button>
+      </div>
+    </form>
+    <div class="prompts" aria-label="Example council missions">
+      <button type="button" data-mission="Mission: Get the word out about ImFrom.Earth. Find places where we can advertise for free. ImFrom.Dev will be the main link to advertise. Use current site facts and give the launch order.">Get the word out free</button>
+      <button type="button" data-mission="Should every Earthling get their own webpage and cosmic address? Challenge it, simplify it, then give the verdict.">Every Earthling a webpage?</button>
+      <button type="button" data-mission="Use site facts to decide what game planet we should build next in Worlds.">Next game planet</button>
+      <button type="button" data-mission="Read the public profile for @DavidLeeMoyerJr and decide the next mission for Earthling #1.">Earthling #1 next mission</button>
+    </div>
+    <div id="transcript" aria-live="polite"></div>
+    <div id="council-actions"></div>
+    <p class="note">The council uses shared website-tool facts before debating. Read tools run directly; posting, navigation, and saving a memory appear as approval cards and do not happen until you approve.</p>
+  </section>
+
+  <p>Created by <strong>Designer David Lee Moyer Jr</strong> — Lead Founder, ImFrom.Earth &amp; ImFrom.Dev.<br>Six AIs, six jobs, one Designer. !:-:!</p>
+</main>
+<footer><p>Six Davids Council · David's Designs — Free design for the free people of Earth · :■:</p></footer>
+<script src="/council.js" defer></script>
+</body>
+</html>
