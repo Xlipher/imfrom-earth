@@ -20,6 +20,11 @@ const API = {
   '/api/me': require('./api/me'),
   '/api/count': require('./api/count'),
   '/api/accounts': require('./api/accounts'),
+  '/api/posts': require('./api/posts'),
+  '/api/profile': require('./api/profile'),
+  '/api/david-brain': require('./api/david-brain'),
+  '/api/david-council': require('./api/david-council'),
+  '/api/david-tools': require('./api/david-tools'),
 };
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
   '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
@@ -34,8 +39,16 @@ const server = http.createServer(async (req, res) => {
     return;
   }
   let file = url.pathname === '/' ? '/index.html' : url.pathname;
-  const full = path.normalize(path.join(PUBLIC, file));
+  let full = path.normalize(path.join(PUBLIC, file));
   if (!full.startsWith(PUBLIC)) { res.statusCode = 403; return res.end('Forbidden'); }
+  if (!path.extname(full) && !fs.existsSync(full)) {
+    const htmlCandidate = full + '.html';
+    if (fs.existsSync(htmlCandidate)) full = htmlCandidate;
+    else if (/^\/(earthling\/[^/]+|[^/]+)$/.test(url.pathname)) {
+      const profileHtml = path.join(PUBLIC, 'earthling.html');
+      if (fs.existsSync(profileHtml)) full = profileHtml;
+    }
+  }
   fs.readFile(full, (err, data) => {
     if (err) { // SPA fallback
       return fs.readFile(path.join(PUBLIC, 'index.html'), (e2, html) => {
