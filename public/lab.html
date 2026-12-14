@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creative Laboratory & AI Studio — ImFrom.Dev</title>
+<meta name="description" content="Ideas become experiments. Creative Laboratory and AI Studio handoff prompts for Muse and ChatGPT. Free design for the free people of Earth.">
+<link rel="stylesheet" href="/style.css">
+<style>
+.shell{max-width:1020px;margin:0 auto;padding:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin:1rem 0}
+.card{background:rgba(255,255,255,.04);border:2px solid var(--line);border-radius:18px;padding:1.2rem}
+.card h2{color:#ffe08a;margin:.2rem 0}
+textarea,input{width:100%;border-radius:12px;border:2px solid var(--line);background:rgba(0,0,0,.35);color:inherit;padding:.7rem;margin:.4rem 0}
+textarea{min-height:90px}
+#log{list-style:none;padding:0}#log li{border:1px solid var(--line);border-radius:12px;padding:.7rem;margin:.5rem 0}
+pre{white-space:pre-wrap;background:rgba(0,0,0,.35);border:2px solid var(--line);border-radius:14px;padding:1rem}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="badge" aria-hidden="true">:■:</span> David's Designs · ImFrom.Dev</a>
+  <nav class="hotbar" aria-label="Hotbar"><a href="/">Home</a><a href="/about">About</a><a href="/earthfeed">Earthfeed</a><a href="/explore">Explore</a><a href="/games">Games</a><a href="/atom">Atom Game</a><a href="/atom-universe">Atom Universe</a><a href="/mmorpg">2D MMORPG</a><a href="/worlds">Worlds</a><a href="/profiles">Profiles</a><a href="/images">Images</a><a href="/videos">Videos</a><a href="/cosmic-address">Cosmic Address</a><a href="/ui">UI</a><a href="/lab">Lab</a><a href="/studio">Studio</a><a href="/shop">Shop</a><a href="/davids">The Davids</a><a href="/david">David Agent</a><a href="/council">Council</a><a href="/davidai">Davidai</a><a href="/missions">Missions</a><a href="/founding-developers">Founding Developers</a><a href="/mission-log-001">Mission Log #001</a><a href="/earth-pass">Earth Pass</a><a href="/contact">Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/#accounts">Accounts</a></nav>
+</header>
+<main class="shell">
+  <p class="kicker" style="text-align:center">IDEAS BECOME EXPERIMENTS · KEEP THE PIECES TOGETHER</p>
+  <h1 style="text-align:center">Creative Laboratory<br>&amp; AI Studio</h1>
+  <p style="text-align:center">Born from ChatGPT's ImFromEarth 2.0 study, built into the live platform by Muse.<br><strong>Free design for the free people of Earth.</strong></p>
+  <div class="grid">
+    <section class="card">
+      <h2>🧪 Creative Laboratory</h2>
+      <p>Log an experiment. Saved in your browser; share the best ones on Earthfeed.</p>
+      <input id="expTitle" placeholder="Experiment name">
+      <textarea id="expBody" placeholder="What are we testing? What happened?"></textarea>
+      <p><button class="btn gold" id="addExp" type="button">Log experiment</button></p>
+      <ul id="log"></ul>
+    </section>
+    <section class="card">
+      <h2>🤖 AI Studio</h2>
+      <p>Forge a handoff brief for any AI — Muse, ChatGPT, David, the Council, Davidai.</p>
+      <input id="mission" placeholder="Mission">
+      <p>
+        <button class="btn gold" data-ai="Muse" type="button">Brief for Muse</button>
+        <button class="btn ghost" data-ai="ChatGPT" type="button">Brief for ChatGPT</button>
+        <button class="btn ghost" data-ai="Davidai" type="button">Brief for Davidai</button>
+      </p>
+      <pre id="brief">Your brief appears here.</pre>
+      <p><button class="btn ghost" id="copyBrief" type="button">Copy brief</button></p>
+    </section>
+  </div>
+  <p style="text-align:center">Designer David Lee Moyer Jr · Lead Founder · !:-:! :■:</p>
+</main>
+<footer><p>Creative Laboratory &amp; AI Studio · David's Designs · :■:</p></footer>
+<script>
+const KEY='imfrom-lab-experiments';
+const log=document.getElementById('log');
+function render(){const items=JSON.parse(localStorage.getItem(KEY)||'[]');log.innerHTML='';
+ items.slice().reverse().forEach(e=>{const li=document.createElement('li');
+  li.textContent=e.title+' — '+e.body+' ('+e.when+')';log.appendChild(li);});
+ if(!items.length)log.innerHTML='<li>No experiments yet. Forge the first.</li>';}
+document.getElementById('addExp').onclick=()=>{
+ const t=document.getElementById('expTitle').value.trim(),b=document.getElementById('expBody').value.trim();
+ if(!t)return;const items=JSON.parse(localStorage.getItem(KEY)||'[]');
+ items.push({title:t,body:b,when:new Date().toLocaleDateString()});
+ localStorage.setItem(KEY,JSON.stringify(items));render();};
+render();
+document.querySelectorAll('[data-ai]').forEach(btn=>btn.onclick=()=>{
+ const m=document.getElementById('mission').value.trim()||'expand ImFrom.Earth';
+ document.getElementById('brief').textContent=
+`AI STUDIO HANDOFF — for ${btn.dataset.ai}
+From Designer David Lee Moyer Jr, Lead Founder, ImFrom.Earth & ImFrom.Dev.
+Mission: ${m}
+Rules: free mode (all services free, minus domains already owned); exact names and symbols :-: :■: !:-:!; expand what the Designer was thinking; prove it live with links and counts; ship it.
+Live: https://imfrom.dev · GitHub: github.com/Xlipher/imfrom-earth
+David's Designs — Free design for the free people of Earth.`;});
+document.getElementById('copyBrief').onclick=async()=>{
+ try{await navigator.clipboard.writeText(document.getElementById('brief').textContent);}catch(e){}};
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atom Traveler — Universe of Game Planets · ImFrom.Earth</title>
+<meta name="description" content="Travel the universe as an atom and land on playable Game Planets: Earth Dash, Orbital Friends, GeoGuess Live, Quantum Dodge, and Dawnmeadow 2D MMORPG.">
+<link rel="stylesheet" href="/style.css">
+<style>
+.game-shell{max-width:980px;margin:0 auto;padding:.8rem 1rem 1.4rem;text-align:center}
+.game-shell h1{font-size:clamp(1.8rem,5vw,3rem);margin:.2rem 0}
+.game-shell .intro{margin:.3rem auto .7rem;max-width:760px;color:var(--muted)}
+.canvas-wrap{position:relative;max-width:920px;margin:0 auto}
+#game{width:100%;height:auto;display:block;border-radius:18px;border:2px solid var(--line);background:#040814;touch-action:none;cursor:crosshair}
+.hud{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:.6rem 0;font-weight:750;font-size:.92rem}
+.hud span{border:2px solid var(--line);background:rgba(12,26,61,.75);border-radius:999px;padding:.32rem .8rem}
+.land-bar{min-height:44px;display:flex;gap:.6rem;justify-content:center;align-items:center;flex-wrap:wrap;margin:.65rem 0}
+.controls-row{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;align-items:center;margin:.5rem auto}
+.pad{display:grid;grid-template-columns:repeat(3,54px);gap:.35rem;justify-content:center}
+.pad button{height:46px;border-radius:12px;border:2px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-size:1.1rem;font-weight:800;cursor:pointer}
+.pad button:active{border-color:var(--gold);background:rgba(245,197,66,.2)}
+.pad .boost-btn{grid-column:span 3;height:38px;font-size:.9rem;border-color:var(--gold2);color:var(--gold)}
+
+/* Playable Planet Modal */
+.planet-modal{position:fixed;inset:0;z-index:50;background:rgba(2,5,14,.9);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1rem}
+.planet-modal[hidden]{display:none}
+.modal-card{width:min(820px,100%);background:linear-gradient(170deg,#0b193b,#050b1d);border:2px solid var(--gold);border-radius:20px;padding:1rem 1.2rem;box-shadow:0 24px 70px rgba(0,0,0,.75);text-align:center}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap;margin-bottom:.4rem}
+.modal-title-wrap{display:flex;align-items:center;gap:.6rem;text-align:left}
+.modal-badge{font-size:1.8rem}
+.modal-head h2{border:0;padding:0;margin:0;font-size:clamp(1.2rem,3vw,1.65rem);color:var(--gold)}
+.modal-sub{margin:.1rem 0 .5rem;color:var(--muted);font-size:.92rem;text-align:left}
+.modal-score{border:1px solid var(--gold);border-radius:999px;padding:.25rem .75rem;font-weight:800;color:#ffe08a;font-size:.9rem}
+#miniCanvas{width:100%;height:auto;display:block;border-radius:14px;border:2px solid var(--line);background:#040814;touch-action:none}
+.modal-hint{margin:.55rem 0;color:#ffe08a;font-weight:700;font-size:.95rem}
+.mini-controls{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:.5rem 0}
+.mini-controls .btn{padding:.42rem .9rem;font-size:.9rem}
+.modal-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem;margin-top:.6rem;border-top:1px solid var(--line);padding-top:.65rem}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="badge" aria-hidden="true">:■:</span> David's Designs · imfrom.earth</a>
+  <nav class="hotbar" aria-label="Hotbar"><a href="/">Home</a><a href="/about">About</a><a href="/earthfeed">Earthfeed</a><a href="/explore">Explore</a><a href="/games">Games</a><a href="/atom">Atom Game</a><a href="/atom-universe">Atom Universe</a><a href="/mmorpg">2D MMORPG</a><a href="/worlds">Worlds</a><a href="/profiles">Profiles</a><a href="/images">Images</a><a href="/videos">Videos</a><a href="/cosmic-address">Cosmic Address</a><a href="/ui">UI</a><a href="/lab">Lab</a><a href="/studio">Studio</a><a href="/shop">Shop</a><a href="/davids">The Davids</a><a href="/david">David Agent</a><a href="/council">Council</a><a href="/davidai">Davidai</a><a href="/missions">Missions</a><a href="/founding-developers">Founding Developers</a><a href="/mission-log-001">Mission Log #001</a><a href="/earth-pass">Earth Pass</a><a href="/contact">Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/#accounts">Accounts</a></nav>
+</header>
+<main class="game-shell">
+  <p class="kicker" style="justify-content:center">IM FROM EARTH · PLAYABLE COSMOS</p>
+  <h1>Atom Universe</h1>
+  <p class="intro">Fly the universe as an atom (<strong>WASD / Arrows</strong> or <strong>Click/Tap</strong> to steer, <strong>Shift/Space</strong> to Quantum Boost). Orbit any Game Planet and press <strong>Enter</strong> or tap <strong>Land</strong> to play its game and earn all 5 Cosmic Stamps.</p>
+
+  <div class="hud">
+    <span id="hudPlace">Orbiting Earth</span>
+    <span id="hudStars">★ 0</span>
+    <span id="hudStamps">Stamps 0/5</span>
+    <span id="hudBoost">⚛ 100%</span>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="game" width="920" height="500" aria-label="Atom Universe interactive canvas"></canvas>
+  </div>
+
+  <div class="land-bar">
+    <button class="btn gold" id="landBtn" type="button" hidden>Land on Planet</button>
+    <button class="btn ghost" id="soundBtn" type="button">🔊 Sound On</button>
+    <button class="btn ghost" id="reset" type="button">Restart journey</button>
+  </div>
+
+  <div class="controls-row">
+    <div class="pad" aria-label="Touch controls">
+      <span></span><button data-k="up" aria-label="Up">↑</button><span></span>
+      <button data-k="left" aria-label="Left">←</button><button data-k="down" aria-label="Down">↓</button><button data-k="right" aria-label="Right">→</button>
+      <button class="boost-btn" data-k="boost" aria-label="Quantum Boost">⚡ Quantum Boost</button>
+    </div>
+  </div>
+</main>
+
+<div class="planet-modal" id="planetModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title-wrap">
+        <span class="modal-badge" id="modalBadge" aria-hidden="true">🌍</span>
+        <div>
+          <h2 id="modalTitle">Planet Game</h2>
+          <p class="modal-sub" id="modalSub"></p>
+        </div>
+      </div>
+      <span class="modal-score" id="modalScore">Best: 0</span>
+    </div>
+    <canvas id="miniCanvas" width="760" height="360" aria-label="Planet mini-game canvas"></canvas>
+    <p class="modal-hint" id="modalHint"></p>
+    <div class="mini-controls" id="miniControls"></div>
+    <div class="modal-foot">
+      <button class="btn ghost" id="modalActionBtn" type="button" hidden>Action</button>
+      <button class="btn gold" id="modalLaunchBtn" type="button">🚀 Launch Back to Universe (Esc)</button>
+    </div>
+  </div>
+</div>
+
+<footer><p>Atom Universe · I'm From Earth · David's Designs Studio · :■:</p></footer>
+<script src="/atom-universe.js"></script>
+</body>
+</html>
