@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Game UI — ImFromEarth Mission Control HUD · David's Designs Studio</title>
+<meta name="description" content="A playable 3D video game user interface from David's Designs Studio: fly as an atom around Earth and the Game Planets, collect Cosmic Orbs, command the crew, and open your inventory, character, map and quest panels. Free design for the free people of Earth.">
+<link rel="stylesheet" href="/style.css">
+<style>
+.game-wrap{max-width:1280px;margin:0 auto;padding:1rem}
+.game-title{text-align:center;margin:.4rem 0}
+.game-title h1{font-size:clamp(2rem,5vw,3.6rem);margin:.2rem 0;text-transform:uppercase}
+.game-title .slogan{color:var(--gold);font-weight:850}
+.hud-shell{position:relative;border:3px solid var(--gold);border-radius:22px;overflow:hidden;background:#020617;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+#game3d{display:block;width:100%;height:min(72vh,720px);min-height:480px;touch-action:none;cursor:grab}
+#game3d:active{cursor:grabbing}
+.hud{position:absolute;inset:0;pointer-events:none;font-family:inherit}
+.hud button,.hud a{pointer-events:auto}
+.hud-top{position:absolute;top:.7rem;left:.7rem;right:.7rem;display:flex;justify-content:space-between;gap:.7rem;align-items:flex-start}
+.player-frame,.party-frame,.quest-frame,.log-frame,.target-frame{background:rgba(2,6,23,.78);border:2px solid rgba(245,197,66,.75);border-radius:16px;padding:.65rem .8rem;backdrop-filter:blur(6px);max-width:320px}
+.player-frame{min-width:250px}
+.frame-name{font-weight:950;letter-spacing:.04em;color:#ffe08a}
+.bar{height:14px;border:1px solid rgba(255,255,255,.45);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.12);margin:.3rem 0;position:relative}
+.bar i{display:block;height:100%;width:100%;transition:width .25s}
+.bar.hp i{background:linear-gradient(90deg,#16a34a,#4ade80)}
+.bar.energy i{background:linear-gradient(90deg,#0284c7,#38bdf8)}
+.bar.xp{height:10px}.bar.xp i{background:linear-gradient(90deg,#b45309,#f5c542)}
+.bar span{position:absolute;inset:0;font-size:.68rem;font-weight:900;text-align:center;line-height:14px;text-shadow:0 1px 2px #000}
+.party-frame{margin-top:.6rem}
+.party-row{display:grid;grid-template-columns:28px 1fr 44px;gap:.45rem;align-items:center;margin:.35rem 0;font-size:.85rem}
+.party-row .bar{height:9px;margin:0}
+.quest-frame{text-align:left;min-width:230px}
+.quest-frame h3,.log-frame h3{margin:.1rem 0 .4rem;color:#ffe08a;font-size:.95rem;text-transform:uppercase}
+.quest-frame li{margin:.25rem 0}
+.quest-done{color:#4ade80;text-decoration:line-through}
+.minimap-box{text-align:center}
+#minimap{width:150px;height:150px;border:2px solid rgba(245,197,66,.8);border-radius:50%;background:rgba(2,6,23,.82)}
+.hud-bottom{position:absolute;left:.7rem;right:.7rem;bottom:.7rem;display:flex;justify-content:space-between;align-items:flex-end;gap:.7rem}
+.log-frame{width:300px;max-height:150px;overflow:hidden}
+#gameLog{list-style:none;margin:0;padding:0;font-size:.82rem;line-height:1.45}
+#gameLog li{opacity:.95}
+.hotbar-slots{display:flex;gap:.45rem;justify-content:center;flex-wrap:wrap}
+.slot{width:58px;height:58px;border-radius:14px;border:2px solid rgba(245,197,66,.8);background:rgba(2,6,23,.85);color:#fff;font-weight:900;cursor:pointer;position:relative}
+.slot small{display:block;font-size:.58rem;font-weight:800;color:#ffe08a}
+.slot .key{position:absolute;top:2px;left:6px;font-size:.65rem;color:#f5c542}
+.slot.cooldown{opacity:.45}
+.slot:hover{border-color:#fff}
+.hud-buttons{display:flex;flex-direction:column;gap:.45rem}
+.hud-btn{border:2px solid rgba(245,197,66,.8);background:rgba(2,6,23,.85);color:#fff;border-radius:999px;padding:.5rem .85rem;font-weight:900;cursor:pointer}
+.hud-btn:hover{background:#f5c542;color:#111}
+.target-frame{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);text-align:center;display:none;min-width:240px}
+.target-frame.show{display:block}
+.panel{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(560px,92%);max-height:82%;overflow:auto;background:rgba(2,6,23,.96);border:3px solid var(--gold);border-radius:20px;padding:1.1rem;display:none;pointer-events:auto;z-index:5}
+.panel.show{display:block}
+.panel h2{margin:.1rem 0 .7rem;color:#ffe08a;text-transform:uppercase}
+.panel .close{float:right}
+.inv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:.6rem}
+.inv-item{border:2px solid rgba(245,197,66,.55);border-radius:14px;padding:.7rem;text-align:center;background:rgba(255,255,255,.04)}
+.inv-item b{display:block;font-size:1.5rem}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem}
+.stat-box{border:1px solid rgba(245,197,66,.5);border-radius:14px;padding:.7rem}
+.controls-help{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:1rem 0}
+.controls-help span{border:1px solid var(--line);border-radius:999px;padding:.4rem .75rem;background:rgba(255,255,255,.04);font-weight:750}
+.touch-pad{display:none;gap:.4rem}
+.touch-pad button{width:52px;height:52px;border-radius:50%;border:2px solid rgba(245,197,66,.8);background:rgba(2,6,23,.85);color:#fff;font-size:1.1rem;font-weight:900}
+@media(max-width:820px){
+  #game3d{height:68vh;min-height:560px}
+  .quest-frame{display:none}
+  .log-frame{display:none}
+  .player-frame{min-width:205px;max-width:230px}
+  .party-frame{display:none}
+  #minimap{width:104px;height:104px}
+  .slot{width:46px;height:46px}
+  .touch-pad{display:flex}
+  .target-frame{bottom:150px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/studio"><span class="badge" aria-hidden="true">:■:</span> David's Designs Studio</a>
+  <nav class="hotbar" aria-label="Hotbar"><a href="/">Home</a><a href="/about">About</a><a href="/earthfeed">Earthfeed</a><a href="/explore">Explore</a><a href="/games">Games</a><a href="/atom">Atom Game</a><a href="/atom-universe">Atom Universe</a><a href="/mmorpg">2D MMORPG</a><a href="/worlds">Worlds</a><a href="/profiles">Profiles</a><a href="/images">Images</a><a href="/videos">Videos</a><a href="/podcast">Podcast</a><a href="/cosmic-address">Cosmic Address</a><a href="/ui">UI</a><a href="/3d-ui">3D UI</a><a href="/lab">Lab</a><a href="/studio">Studio</a><a href="/ventures">Ventures</a><a href="/shop">Shop</a><a href="/davids">The Davids</a><a href="/david">David Agent</a><a href="/council">Council</a><a href="/davidai">Davidai</a><a href="/missions">Missions</a><a href="/founding-developers">Founding Developers</a><a href="/mission-log-001">Mission Log #001</a><a href="/earth-pass">Earth Pass</a><a href="/contact">Contact</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/#accounts">Accounts</a><a href="/future-cities">Future Cities</a><a href="/interfaces">Interfaces</a><a href="/visions">Visions</a><a href="/brand">Brand</a><a href="/ticker">Ticker</a><a href="/invite">Invite</a></nav>
+</header>
+<main class="game-wrap">
+  <section class="game-title">
+    <p class="kicker" style="justify-content:center">:-: :■: !:-:! · DAVID'S DESIGNS STUDIO</p>
+    <h1>3D Game UI</h1>
+    <p class="slogan">Free design for the free people of Earth.</p>
+    <p class="note">A playable 3D video game interface. Fly as an atom around Earth and the Game Planets, collect Cosmic Orbs, command the crew, and open your panels. Drag to orbit · scroll to zoom · click a planet to target it.</p>
+  </section>
+
+  <section class="hud-shell" aria-label="Playable 3D game user interface">
+    <canvas id="game3d"></canvas>
+    <div class="hud">
+      <div class="hud-top">
+        <div>
+          <div class="player-frame">
+            <div class="frame-name">:-: EARTHLING #1 · Lv <span id="level">1</span></div>
+            <div class="bar hp"><i id="hpBar"></i><span id="hpText">100 / 100 HP</span></div>
+            <div class="bar energy"><i id="energyBar"></i><span id="energyText">100 Energy</span></div>
+            <div class="bar xp"><i id="xpBar" style="width:0%"></i><span id="xpText">0 XP</span></div>
+            <div>⭐ Score <strong id="score">0</strong> · 🔮 Orbs <strong id="orbs">0</strong> · 🏅 Stamps <strong id="stamps">0</strong></div>
+          </div>
+          <div class="party-frame" aria-label="Party frames">
+            <div class="party-row"><span>⚔</span><span>Paladin<div class="bar hp"><i id="party0"></i></div></span><span id="partyHp0">100</span></div>
+            <div class="party-row"><span>🌿</span><span>Druid<div class="bar hp"><i id="party1"></i></div></span><span id="partyHp1">100</span></div>
+            <div class="party-row"><span>🪓</span><span>Warrior<div class="bar hp"><i id="party2"></i></div></span><span id="partyHp2">100</span></div>
+            <div class="party-row"><span>✨</span><span>Priest<div class="bar hp"><i id="party3"></i></div></span><span id="partyHp3">100</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="minimap-box"><canvas id="minimap" width="300" height="300" aria-label="Minimap"></canvas><div class="frame-name">MISSION MAP</div></div>
+          <div class="quest-frame">
+            <h3>📜 Quest: First Flight</h3>
+            <ul style="margin:0;padding-left:1.1rem">
+              <li id="questOrbs">Collect 10 Cosmic Orbs (0/10)</li>
+              <li id="questPlanets">Visit 3 Game Planets (0/3)</li>
+              <li id="questLevel">Reach Level 3</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="target-frame" id="targetFrame">
+        <div class="frame-name" id="targetName">Target</div>
+        <p id="targetText" style="margin:.35rem 0"></p>
+        <a class="btn gold" id="targetLink" href="/worlds">Enter World</a>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="log-frame"><h3>📡 Mission Log</h3><ul id="gameLog"></ul></div>
+        <div>
+          <div class="touch-pad" aria-label="Touch controls">
+            <button data-move="left" aria-label="Move left">◀</button>
+            <button data-move="forward" aria-label="Move forward">▲</button>
+            <button data-move="back" aria-label="Move back">▼</button>
+            <button data-move="right" aria-label="Move right">▶</button>
+            <button data-move="boost" aria-label="Boost">⚡</button>
+          </div>
+          <div class="hotbar-slots" id="abilityBar" aria-label="Ability hotbar"></div>
+        </div>
+        <div class="hud-buttons">
+          <button class="hud-btn" data-panel="inventoryPanel">🎒 Inventory [I]</button>
+          <button class="hud-btn" data-panel="characterPanel">👤 Character [C]</button>
+          <button class="hud-btn" data-panel="mapPanel">🗺 Map [M]</button>
+          <button class="hud-btn" data-panel="questPanel">📜 Quests [Q]</button>
+          <button class="hud-btn" id="pauseBtn">⏸ Pause [Esc]</button>
+        </div>
+      </div>
+
+      <section class="panel" id="inventoryPanel" aria-label="Inventory panel">
+        <button class="hud-btn close" data-close>✕</button>
+        <h2>🎒 Inventory</h2>
+        <div class="inv-grid">
+          <div class="inv-item"><b>🔮</b>Cosmic Orbs<br><strong id="invOrbs">0</strong></div>
+          <div class="inv-item"><b>🏅</b>Cosmic Stamps<br><strong id="invStamps">0</strong></div>
+          <div class="inv-item"><b>:-:</b>Original Badge<br>Equipped</div>
+          <div class="inv-item"><b>:■:</b>Square Emblem<br>Equipped</div>
+          <div class="inv-item"><b>🚀</b>Atom Rocket<br>Ready</div>
+          <div class="inv-item"><b>🪐</b>Computer Planet<br>Companion</div>
+          <div class="inv-item"><b>⭐</b>AI Star<br>Companion</div>
+          <div class="inv-item"><b>🎟</b>Earth Pass<br>Coming Soon</div>
+        </div>
+        <p><a class="btn gold" href="/shop">Open Studio Shop — $0</a></p>
+      </section>
+
+      <section class="panel" id="characterPanel" aria-label="Character panel">
+        <button class="hud-btn close" data-close>✕</button>
+        <h2>👤 Earthling #1</h2>
+        <p><strong>Designer David Lee Moyer Jr</strong> — Lead Founder, ImFrom.Earth &amp; ImFrom.Dev.</p>
+        <p>Bethlehem, PA, USA, Earth, Sol, Milkyway Galaxy</p>
+        <div class="stat-grid">
+          <div class="stat-box">Level<br><strong id="charLevel">1</strong></div>
+          <div class="stat-box">Score<br><strong id="charScore">0</strong></div>
+          <div class="stat-box">Best Score<br><strong id="bestScore">0</strong></div>
+          <div class="stat-box">Class<br><strong>Designer</strong></div>
+          <div class="stat-box">Crew<br><strong>Paladin · Druid · Warrior · Priest</strong></div>
+          <div class="stat-box">Symbols<br><strong>:-: :■: !:-:!</strong></div>
+        </div>
+        <p><a class="btn gold" href="/DavidLeeMoyerJr">Earthling Profile</a> <a class="btn ghost" href="/davids">Meet The Davids</a></p>
+      </section>
+
+      <section class="panel" id="mapPanel" aria-label="Map panel">
+        <button class="hud-btn close" data-close>✕</button>
+        <h2>🗺 Galaxy Map</h2>
+        <div class="stat-grid">
+          <div class="stat-box">🌍 <strong>Earth</strong><br>Home of the Earthlings<br><a href="/">Enter</a></div>
+          <div class="stat-box">⚛ <strong>Atom Universe</strong><br>5 playable Game Planets<br><a href="/atom-universe">Play</a></div>
+          <div class="stat-box">🎮 <strong>2D MMORPG</strong><br>Dawnmeadow Vale<br><a href="/mmorpg">Enter</a></div>
+          <div class="stat-box">🪐 <strong>Worlds</strong><br>Game Planets + aiDavid Galaxy<br><a href="/worlds">Travel</a></div>
+          <div class="stat-box">🎨 <strong>Studio</strong><br>DavidsDesigns.xyz placeholder<br><a href="/studio">Visit</a></div>
+          <div class="stat-box">🌕 <strong>Moon · Mars</strong><br>Future domains<br>Vision filed</div>
+        </div>
+      </section>
+
+      <section class="panel" id="questPanel" aria-label="Quest panel">
+        <button class="hud-btn close" data-close>✕</button>
+        <h2>📜 Quests</h2>
+        <p><strong>First Flight</strong> — Collect 10 Cosmic Orbs, visit 3 Game Planets, reach Level 3. Reward: Cosmic Stamp.</p>
+        <p><strong>Get the Word Out</strong> — Share imfrom.dev with one Earthling. Reward: a bigger universe.</p>
+        <p><strong>Above Reproach</strong> — Ship it live, prove it live. !:-:!</p>
+        <p><a class="btn gold" href="/missions">Open Missions</a> <a class="btn ghost" href="/invite">Invite an Earthling</a></p>
+      </section>
+
+      <section class="panel" id="pausePanel" aria-label="Pause menu">
+        <button class="hud-btn close" data-close>✕</button>
+        <h2>⏸ Paused</h2>
+        <p>Mission Control is holding position, Designer.</p>
+        <p><button class="hud-btn" data-close>▶ Resume</button> <a class="btn gold" href="/games">All Games</a> <a class="btn ghost" href="/studio">Studio</a></p>
+      </section>
+    </div>
+  </section>
+
+  <div class="controls-help" aria-label="Controls">
+    <span>🖱 Drag — Orbit Camera</span><span>Scroll — Zoom</span><span>W A S D — Fly</span><span>R / F — Up / Down</span><span>Space — Boost</span><span>1–8 — Abilities</span><span>I — Inventory</span><span>C — Character</span><span>M — Map</span><span>Q — Quests</span><span>Esc — Pause</span>
+  </div>
+
+  <section class="section">
+    <h2>Built Like a Game. Shipped Like a Studio.</h2>
+    <div class="cards">
+      <article class="info-card"><div class="stamp">⚛ 3D World</div><h3>Orbiting Game Planets</h3><p>Earth at the center, Game Planets in orbit, starfield in true 3D perspective. Drag, zoom, target, enter.</p><p><a class="btn gold" href="/atom-universe">Play Atom Universe</a></p></article>
+      <article class="info-card"><div class="stamp">🎮 Real HUD</div><h3>Bars, Party, Minimap</h3><p>Health, energy, XP, crew party frames, quest tracker, mission log, ability hotbar and panels — the full interface.</p><p><a class="btn gold" href="/ui">Mission Control UI</a></p></article>
+      <article class="info-card"><div class="stamp">:-: Crew</div><h3>Paladin · Druid · Warrior · Priest</h3><p>The crew flies with you, the priest heals, and Davidai pushes every limit. !:-:!</p><p><a class="btn gold" href="/davids">Meet The Davids</a></p></article>
+    </div>
+  </section>
+</main>
+<footer><p>3D Game UI · David's Designs Studio · I'm From Earth · :-: :■: !:-:!</p></footer>
+<script src="/3d-ui.js"></script>
+</body>
+</html>

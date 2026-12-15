@@ -31,7 +31,8 @@ const SITE_PAGES = [
   { path: '/founding-developers', title: 'Founding Developers', description: 'ImFrom.Dev for civilian developers building the free Earth platform.', keywords: 'founding developers imfrom dev builders code' },
   { path: '/earth-pass', title: 'Earth Pass', description: 'Future Earth Pass for Earthlings; free first.', keywords: 'earth pass membership subscription free' },
   { path: '/contact', title: 'Contact', description: 'Contact David\'s Designs and I\'m From Earth.', keywords: 'contact email message designer' },
-  { path: '/ui', title: 'Mission Control UI', description: 'The navy, black, and gold Mission Control interface.', keywords: 'mission control ui interface design navy gold' }
+  { path: '/ui', title: 'Mission Control UI', description: 'The navy, black, and gold Mission Control interface.', keywords: 'mission control ui interface design navy gold' },
+  { path: '/3d-ui', title: '3D Game UI — Mission Control HUD', description: 'A playable 3D video game user interface: fly as an atom around Earth and the Game Planets, collect Cosmic Orbs, command the paladin, druid, warrior and priest crew, and open inventory, character, map and quest panels.', keywords: '3d game ui hud interface video game playable atom planets inventory character map quests hotbar minimap party frames' }
 ];
 
 const TOOL_META = {
