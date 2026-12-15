@@ -14,7 +14,8 @@ function resize(){
 }
 window.addEventListener('resize',resize);
 
-var player={x:0,y:26,z:190,hp:100,energy:100,xp:0,level:1,score:0,orbs:0,stamps:0,shield:0};
+var player={x:0,y:26,z:190,hp:100,energy:100,xp:0,level:1,score:0,orbs:0,stamps:0,shield:0,kills:0,shards:0};
+var enemies=[],bolts=[],ebolts=[],particles=[],wave=0,fireCd=0,novaCd=0,waveTimer=1200;
 var best=Number(localStorage.getItem('imfrom-3d-ui-best')||0);
 var camera={yaw:0.35,pitch:0.38,dist:430};
 var paused=false,keys={},touchMove={},visited={},questStampGiven=false;
@@ -33,6 +34,91 @@ function spawnOrb(){
   return {x:Math.cos(a)*d,y:(Math.random()-0.5)*130,z:Math.sin(a)*d,r:7,spin:Math.random()*6};
 }
 for(var j=0;j<14;j++)orbs.push(spawnOrb());
+function spawnEnemy(boss){
+  var a=Math.random()*Math.PI*2,d=300+Math.random()*80;
+  var hp=boss?420+wave*60:45+wave*12;
+  enemies.push({
+    x:Math.cos(a)*d,y:(Math.random()-0.5)*150,z:Math.sin(a)*d,
+    hp:hp,maxHp:hp,r:boss?34:16,boss:!!boss,
+    speed:(boss?0.028:0.045)+Math.random()*0.02+wave*0.002,
+    shoot:1400+Math.random()*2200,touch:0,spin:Math.random()*6
+  });
+}
+function spawnWave(){
+  wave++;
+  var count=3+wave;
+  for(var i=0;i<count;i++)spawnEnemy(false);
+  if(wave%5===0){spawnEnemy(true);log('👹 WAVE '+wave+' — VOID BOSS incoming!');}
+  else log('👾 Wave '+wave+': '+count+' Glitch Drones incoming!');
+}
+function explode(x,y,z,color,n){
+  for(var i=0;i<(n||22);i++){
+    particles.push({x:x,y:y,z:z,vx:(Math.random()-0.5)*0.35,vy:(Math.random()-0.5)*0.35,vz:(Math.random()-0.5)*0.35,life:520+Math.random()*520,color:color});
+  }
+}
+function nearestEnemy(maxDist){
+  var bestE=null,bestD=maxDist||9999;
+  enemies.forEach(function(e){
+    var d=Math.hypot(player.x-e.x,player.y-e.y,player.z-e.z);
+    if(d<bestD){bestD=d;bestE=e;}
+  });
+  return bestE;
+}
+function damageEnemy(e,dmg){
+  e.hp-=dmg;
+  explode(e.x,e.y,e.z,'#f87171',6);
+  if(e.hp>0)return;
+  var idx=enemies.indexOf(e);if(idx>=0)enemies.splice(idx,1);
+  player.kills++;
+  var shards=e.boss?12:1+Math.floor(Math.random()*3);
+  player.shards+=shards;
+  var pts=e.boss?1000:100+wave*10;
+  player.score+=pts;gainXP(e.boss?160:30);
+  explode(e.x,e.y,e.z,e.boss?'#f5c542':'#ef4444',e.boss?70:30);
+  log((e.boss?'👹 VOID BOSS defeated! ':'💥 Glitch Drone down. ')+'+'+pts+' score · +'+shards+' Void Shards.');
+  if(Math.random()<0.45)orbs.push({x:e.x,y:e.y,z:e.z,r:7,spin:Math.random()*6});
+  if(enemies.length===0){
+    player.score+=200;gainXP(50);
+    if(wave%3===0){player.stamps++;log('🏅 Wave '+wave+' cleared — Cosmic Stamp earned!');}
+    else log('✅ Wave '+wave+' cleared! +200 score. Next wave soon…');
+    waveTimer=3200;
+  }
+  updateHUD();
+}
+function fire(){
+  if(paused||fireCd>0)return;
+  var target=nearestEnemy(380);
+  if(!target){log('🔫 No Glitch Drone in range.');return;}
+  if(player.energy<6){log('⚡ Not enough energy to fire.');return;}
+  player.energy-=6;fireCd=240;
+  bolts.push({x:player.x,y:player.y,z:player.z,target:target,speed:0.85,life:1400});
+}
+function nova(){
+  if(paused||novaCd>0)return;
+  if(player.energy<30){log('💥 Nova needs 30 energy.');return;}
+  player.energy-=30;novaCd=2600;
+  explode(player.x,player.y,player.z,'#f5c542',55);
+  var hit=0;
+  enemies.slice().forEach(function(e){
+    if(Math.hypot(player.x-e.x,player.y-e.y,player.z-e.z)<165){hit++;damageEnemy(e,55);}
+  });
+  log('💥 NOVA! Hit '+hit+' Glitch Drone'+(hit===1?'':'s')+'.');
+  updateHUD();
+}
+function hurtPlayer(dmg,source){
+  if(player.shield>0){log('🛡 Shield blocked '+source+'.');return;}
+  player.hp-=dmg;
+  explode(player.x,player.y,player.z,'#38bdf8',10);
+  if(player.hp<=0){
+    player.hp=100;player.energy=100;player.x=0;player.y=34;player.z=185;
+    player.score=Math.max(0,player.score-250);
+    ebolts=[];
+    log('🌍 Atom scattered! Respawned at Earth. -250 score. The crew believes in you, Designer.');
+  }else{
+    log('⚠ Hull hit by '+source+'! HP '+Math.round(player.hp)+'.');
+  }
+  updateHUD();
+}
 
 function $(id){return document.getElementById(id);}
 function log(msg){
@@ -120,6 +206,7 @@ function drawMini(t){
   function mp(p){return{x:c+p.x*0.38,y:c+p.z*0.38};}
   orbs.forEach(function(o){var q=mp(o);mctx.fillStyle='#f5c542';mctx.beginPath();mctx.arc(q.x,q.y,3,0,Math.PI*2);mctx.fill();});
   planets.forEach(function(p){var q=mp(planetPos(p,t));mctx.fillStyle=p.color;mctx.beginPath();mctx.arc(q.x,q.y,p.name==='Earth'?9:6,0,Math.PI*2);mctx.fill();});
+  enemies.forEach(function(e){var q=mp(e);mctx.fillStyle=e.boss?'#f5c542':'#ef4444';mctx.beginPath();mctx.arc(q.x,q.y,e.boss?8:5,0,Math.PI*2);mctx.fill();});
   var q=mp(player);mctx.fillStyle='#fff';mctx.strokeStyle='#f5c542';mctx.lineWidth=3;
   mctx.beginPath();mctx.arc(q.x,q.y,7,0,Math.PI*2);mctx.fill();mctx.stroke();
   mctx.fillStyle='#ffe08a';mctx.font='900 22px system-ui';mctx.textAlign='center';mctx.fillText('N',c,30);
@@ -138,7 +225,11 @@ function updateHUD(){
   $('xpBar').style.width=(player.xp/need*100)+'%';$('xpText').textContent=player.xp+' / '+need+' XP';
   $('level').textContent=player.level;$('score').textContent=player.score;
   $('orbs').textContent=player.orbs;$('stamps').textContent=player.stamps;
-  $('invOrbs').textContent=player.orbs;$('invStamps').textContent=player.stamps;
+  $('invOrbs').textContent=player.orbs;$('invStamps').textContent=player.stamps;$('invShards').textContent=player.shards;
+  $('wave').textContent=Math.max(1,wave);$('enemyCount').textContent=enemies.length;
+  $('kills').textContent=player.kills;$('shards').textContent=player.shards;
+  $('questKills').textContent='Defeat 10 Glitch Drones ('+Math.min(player.kills,10)+'/10)';
+  $('questKills').className=player.kills>=10?'quest-done':'';
   $('charLevel').textContent=player.level;$('charScore').textContent=player.score;$('bestScore').textContent=best;
   party.forEach(function(v,i){$('party'+i).style.width=v+'%';$('partyHp'+i).textContent=Math.round(v);});
   var vcount=Object.keys(visited).length;
@@ -160,7 +251,7 @@ var abilities=[
   {icon:'📡',name:'Scan',cd:0,max:300,run:function(){player.score+=25;gainXP(15);log('📡 Scan complete: '+Object.keys(visited).length+' planets visited.');}},
   {icon:'🌍',name:'Warp',cd:0,max:600,run:function(){player.x=0;player.y=34;player.z=185;log('🌍 Warped home to Earth.');}},
   {icon:'🏅',name:'Stamp',cd:0,max:900,run:function(){if(player.orbs>=5){player.orbs-=5;player.stamps++;player.score+=150;log('🏅 5 Orbs forged into a Cosmic Stamp.');}else log('🏅 Need 5 Orbs to forge a Stamp.');}},
-  {icon:'!:■:!',name:'Push',cd:0,max:900,run:function(){gainXP(40);player.score+=75;log('!:■:! Davidai: Push · Prove · Expand.');}},
+  {icon:'!:■:!',name:'Push',cd:0,max:900,run:function(){gainXP(40);player.score+=75;log('!:■:! Davidai: Push · Prove · Expand.');enemies.slice().forEach(function(e){if(Math.hypot(player.x-e.x,player.y-e.y,player.z-e.z)<210)damageEnemy(e,45);});}},
   {icon:'⏸',name:'Pause',cd:0,max:0,run:function(){togglePanel('pausePanel');}}
 ];
 var bar=$('abilityBar');
@@ -196,6 +287,8 @@ window.addEventListener('keydown',function(e){
   if(k==='c')togglePanel('characterPanel');
   if(k==='m')togglePanel('mapPanel');
   if(k==='q')togglePanel('questPanel');
+  if(k==='j')fire();
+  if(k==='k')nova();
   if(e.key==='Escape')togglePanel('pausePanel');
 });
 window.addEventListener('keyup',function(e){keys[e.key.toLowerCase()]=false;if(e.key===' ')keys.space=false;});
@@ -233,6 +326,10 @@ document.querySelectorAll('[data-move]').forEach(function(b){
   ['pointerup','pointerleave','pointercancel'].forEach(function(ev){b.addEventListener(ev,function(){touchMove[m]=false;});});
 });
 
+var fireBtn=$('fireBtn'),novaBtn=$('novaBtn');
+if(fireBtn)fireBtn.addEventListener('pointerdown',function(e){e.preventDefault();fire();});
+if(novaBtn)novaBtn.addEventListener('pointerdown',function(e){e.preventDefault();nova();});
+
 var last=performance.now(),frame=0;
 function tick(now){
   requestAnimationFrame(tick);
@@ -250,11 +347,39 @@ function tick(now){
   var drawList=[];
   planets.forEach(function(p){var pos=planetPos(p,now);var q=project(pos);drawList.push({type:'planet',p:p,pos:pos,depth:q?q.depth:9999});});
   orbs.forEach(function(o){var q=project(o);drawList.push({type:'orb',o:o,depth:q?q.depth:9999});});
+  enemies.forEach(function(e){var q=project(e);drawList.push({type:'enemy',e:e,depth:q?q.depth:9999});});
   var pq=project(player);drawList.push({type:'player',depth:pq?pq.depth:9999});
   drawList.sort(function(a,b){return b.depth-a.depth;});
   drawList.forEach(function(item){
     if(item.type==='planet')drawSphere(item.p,item.pos,now);
     else if(item.type==='player')drawPlayer(now);
+    else if(item.type==='enemy'){
+      var e=item.e,s2=project(e);
+      if(s2){
+        var r2=Math.max(7,e.r*s2.scale);
+        ctx.save();ctx.translate(s2.x,s2.y);ctx.rotate(now*0.002+e.spin);
+        ctx.fillStyle=e.boss?'#7c2d12':'#450a0a';ctx.strokeStyle=e.boss?'#f5c542':'#ef4444';ctx.lineWidth=2.5;
+        ctx.beginPath();
+        for(var sp=0;sp<12;sp++){
+          var ang=sp*Math.PI/6,rad=sp%2===0?r2*1.45:r2*0.78;
+          var px=Math.cos(ang)*rad,py=Math.sin(ang)*rad;
+          if(sp===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+        }
+        ctx.closePath();ctx.fill();ctx.stroke();
+        ctx.beginPath();ctx.arc(0,0,r2*0.52,0,Math.PI*2);
+        var eg=ctx.createRadialGradient(-r2*0.2,-r2*0.2,2,0,0,r2*0.6);
+        eg.addColorStop(0,'#fecaca');eg.addColorStop(0.45,'#ef4444');eg.addColorStop(1,'#7f1d1d');
+        ctx.fillStyle=eg;ctx.fill();
+        ctx.fillStyle='#fff';ctx.font='950 '+Math.max(10,r2*0.62)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.fillText(e.boss?'👹':'👾',0,1);
+        ctx.restore();
+        var bw=Math.max(42,r2*2.2);
+        ctx.fillStyle='rgba(0,0,0,.65)';ctx.fillRect(s2.x-bw/2,s2.y-r2*1.85,bw,7);
+        ctx.fillStyle=e.boss?'#f5c542':'#ef4444';ctx.fillRect(s2.x-bw/2,s2.y-r2*1.85,bw*Math.max(0,e.hp/e.maxHp),7);
+        ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=1;ctx.strokeRect(s2.x-bw/2,s2.y-r2*1.85,bw,7);
+        if(e.boss){ctx.fillStyle='#ffe08a';ctx.font='950 13px system-ui';ctx.textAlign='center';ctx.fillText('👹 VOID BOSS',s2.x,s2.y-r2*1.85-8);}
+      }
+    }
     else{
       var s=project(item.o);if(!s)return;
       var r=Math.max(3,item.o.r*s.scale*(1+Math.sin(now*0.006+item.o.spin)*0.18));
@@ -263,6 +388,22 @@ function tick(now){
       ctx.fillStyle=g;ctx.beginPath();ctx.arc(s.x,s.y,r*2.4,0,Math.PI*2);ctx.fill();
       ctx.fillStyle='#fff7cc';ctx.beginPath();ctx.arc(s.x,s.y,r*0.55,0,Math.PI*2);ctx.fill();
     }
+  });
+  bolts.forEach(function(b){
+    var s=project(b);if(!s)return;
+    ctx.fillStyle='#f5c542';ctx.shadowColor='#f5c542';ctx.shadowBlur=14;
+    ctx.beginPath();ctx.arc(s.x,s.y,Math.max(3,6*s.scale),0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+  });
+  ebolts.forEach(function(b){
+    var s=project(b);if(!s)return;
+    ctx.fillStyle='#ef4444';ctx.shadowColor='#ef4444';ctx.shadowBlur=14;
+    ctx.beginPath();ctx.arc(s.x,s.y,Math.max(3,6*s.scale),0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+  });
+  particles.forEach(function(p){
+    var s=project(p);if(!s)return;
+    ctx.globalAlpha=Math.max(0,Math.min(1,p.life/700));
+    ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(s.x,s.y,Math.max(1.5,4*s.scale),0,Math.PI*2);ctx.fill();
+    ctx.globalAlpha=1;
   });
   drawMini(now);
 
@@ -289,6 +430,53 @@ function tick(now){
     if(a.cd>0)a.cd-=dt;
     a.el.classList.toggle('cooldown',a.cd>0);
   });
+  if(fireCd>0)fireCd-=dt;
+  if(novaCd>0)novaCd-=dt;
+  if(enemies.length===0){
+    waveTimer-=dt;
+    if(waveTimer<=0)spawnWave();
+  }
+  enemies.slice().forEach(function(e){
+    var dx=player.x-e.x,dy=player.y-e.y,dz=player.z-e.z;
+    var d=Math.hypot(dx,dy,dz)||1;
+    if(d>42){
+      e.x+=dx/d*e.speed*dt;e.y+=dy/d*e.speed*dt;e.z+=dz/d*e.speed*dt;
+    }
+    e.touch-=dt;e.shoot-=dt;
+    if(d<48&&e.touch<=0){
+      e.touch=1100;
+      hurtPlayer(e.boss?22:11,e.boss?'the Void Boss':'a Glitch Drone');
+    }
+    if(d>70&&d<360&&e.shoot<=0){
+      e.shoot=(e.boss?1500:2400)+Math.random()*1600;
+      ebolts.push({x:e.x,y:e.y,z:e.z,vx:dx/d*0.34,vy:dy/d*0.34,vz:dz/d*0.34,life:2200,boss:e.boss});
+    }
+  });
+  for(var bi=bolts.length-1;bi>=0;bi--){
+    var b=bolts[bi];b.life-=dt;
+    if(!b.target||enemies.indexOf(b.target)<0||b.life<=0){bolts.splice(bi,1);continue;}
+    var bdx=b.target.x-b.x,bdy=b.target.y-b.y,bdz=b.target.z-b.z;
+    var bd=Math.hypot(bdx,bdy,bdz)||1;
+    if(bd<30){
+      bolts.splice(bi,1);
+      damageEnemy(b.target,34);
+    }else{
+      b.x+=bdx/bd*b.speed*dt;b.y+=bdy/bd*b.speed*dt;b.z+=bdz/bd*b.speed*dt;
+    }
+  }
+  for(var ei=ebolts.length-1;ei>=0;ei--){
+    var eb=ebolts[ei];eb.life-=dt;
+    eb.x+=eb.vx*dt;eb.y+=eb.vy*dt;eb.z+=eb.vz*dt;
+    if(Math.hypot(player.x-eb.x,player.y-eb.y,player.z-eb.z)<30){
+      ebolts.splice(ei,1);
+      hurtPlayer(eb.boss?16:8,'a void bolt');
+    }else if(eb.life<=0)ebolts.splice(ei,1);
+  }
+  for(var pi=particles.length-1;pi>=0;pi--){
+    var pp=particles[pi];pp.life-=dt;
+    pp.x+=pp.vx*dt;pp.y+=pp.vy*dt;pp.z+=pp.vz*dt;
+    if(pp.life<=0)particles.splice(pi,1);
+  }
   for(var i=orbs.length-1;i>=0;i--){
     var o=orbs[i];
     if(Math.hypot(player.x-o.x,player.y-o.y,player.z-o.z)<34){
@@ -314,6 +502,7 @@ function tick(now){
 resize();
 log(':-: Welcome, Earthling #1. Fly with W A S D.');
 log('🔮 Collect golden Cosmic Orbs.');
+log('👾 Glitch Drones incoming — J to fire, K for Nova!');
 log('🪐 Click a planet to target it.');
 updateHUD();
 requestAnimationFrame(tick);

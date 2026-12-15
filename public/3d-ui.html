@@ -86,7 +86,7 @@
     <p class="kicker" style="justify-content:center">:-: :■: !:-:! · DAVID'S DESIGNS STUDIO</p>
     <h1>3D Game UI</h1>
     <p class="slogan">Free design for the free people of Earth.</p>
-    <p class="note">A playable 3D video game interface. Fly as an atom around Earth and the Game Planets, collect Cosmic Orbs, command the crew, and open your panels. Drag to orbit · scroll to zoom · click a planet to target it.</p>
+    <p class="note">A playable 3D video game interface. Fly as an atom around Earth and the Game Planets, collect Cosmic Orbs, <strong>battle waves of Glitch Drones</strong>, command the crew, and open your panels. Drag to orbit · scroll to zoom · click a planet to target it · <strong>J to fire, K for Nova</strong>.</p>
   </section>
 
   <section class="hud-shell" aria-label="Playable 3D game user interface">
@@ -100,6 +100,7 @@
             <div class="bar energy"><i id="energyBar"></i><span id="energyText">100 Energy</span></div>
             <div class="bar xp"><i id="xpBar" style="width:0%"></i><span id="xpText">0 XP</span></div>
             <div>⭐ Score <strong id="score">0</strong> · 🔮 Orbs <strong id="orbs">0</strong> · 🏅 Stamps <strong id="stamps">0</strong></div>
+            <div>🌊 Wave <strong id="wave">1</strong> · 👾 Drones <strong id="enemyCount">0</strong> · 💥 Kills <strong id="kills">0</strong> · 🔺 Shards <strong id="shards">0</strong></div>
           </div>
           <div class="party-frame" aria-label="Party frames">
             <div class="party-row"><span>⚔</span><span>Paladin<div class="bar hp"><i id="party0"></i></div></span><span id="partyHp0">100</span></div>
@@ -116,6 +117,7 @@
               <li id="questOrbs">Collect 10 Cosmic Orbs (0/10)</li>
               <li id="questPlanets">Visit 3 Game Planets (0/3)</li>
               <li id="questLevel">Reach Level 3</li>
+              <li id="questKills">Defeat 10 Glitch Drones (0/10)</li>
             </ul>
           </div>
         </div>
@@ -136,6 +138,8 @@
             <button data-move="back" aria-label="Move back">▼</button>
             <button data-move="right" aria-label="Move right">▶</button>
             <button data-move="boost" aria-label="Boost">⚡</button>
+            <button id="fireBtn" aria-label="Fire">🔫</button>
+            <button id="novaBtn" aria-label="Nova">💥</button>
           </div>
           <div class="hotbar-slots" id="abilityBar" aria-label="Ability hotbar"></div>
         </div>
@@ -154,6 +158,7 @@
         <div class="inv-grid">
           <div class="inv-item"><b>🔮</b>Cosmic Orbs<br><strong id="invOrbs">0</strong></div>
           <div class="inv-item"><b>🏅</b>Cosmic Stamps<br><strong id="invStamps">0</strong></div>
+          <div class="inv-item"><b>🔺</b>Void Shards<br><strong id="invShards">0</strong></div>
           <div class="inv-item"><b>:-:</b>Original Badge<br>Equipped</div>
           <div class="inv-item"><b>:■:</b>Square Emblem<br>Equipped</div>
           <div class="inv-item"><b>🚀</b>Atom Rocket<br>Ready</div>
@@ -212,7 +217,7 @@
   </section>
 
   <div class="controls-help" aria-label="Controls">
-    <span>🖱 Drag — Orbit Camera</span><span>Scroll — Zoom</span><span>W A S D — Fly</span><span>R / F — Up / Down</span><span>Space — Boost</span><span>1–8 — Abilities</span><span>I — Inventory</span><span>C — Character</span><span>M — Map</span><span>Q — Quests</span><span>Esc — Pause</span>
+    <span>🖱 Drag — Orbit Camera</span><span>Scroll — Zoom</span><span>W A S D — Fly</span><span>R / F — Up / Down</span><span>Space — Boost</span><span>J — Fire 🔫</span><span>K — Nova 💥</span><span>1–8 — Abilities</span><span>I — Inventory</span><span>C — Character</span><span>M — Map</span><span>Q — Quests</span><span>Esc — Pause</span>
   </div>
 
   <section class="section">
