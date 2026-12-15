@@ -32,6 +32,10 @@ const SITE_PAGES = [
   { path: '/earth-pass', title: 'Earth Pass', description: 'Future Earth Pass for Earthlings; free first.', keywords: 'earth pass membership subscription free' },
   { path: '/contact', title: 'Contact', description: 'Contact David\'s Designs and I\'m From Earth.', keywords: 'contact email message designer' },
   { path: '/ui', title: 'Mission Control UI', description: 'The navy, black, and gold Mission Control interface.', keywords: 'mission control ui interface design navy gold' },
+  { path: '/invite', title: 'Earthling Invite', description: 'Shareable invite: Earthling #2 your number is waiting, join free.', keywords: 'invite join earthling number share' },
+  { path: '/join', title: 'Join the Earthlings', description: 'Create your free Earthling account.', keywords: 'join register account sign up earthling' },
+  { path: '/ticker', title: 'Mission Control Ticker', description: 'Fullscreen scrolling ticker for the bar monitor.', keywords: 'ticker bar monitor mission control scroll' },
+  { path: '/ventures', title: 'Ventures', description: 'Live now vs concept ventures from davidsdesigns.io.', keywords: 'ventures bitverse ienergy nexus crypto 3ducation glyph fontfactory' },
   { path: '/3d-ui', title: '3D Game UI — Mission Control HUD', description: 'A playable 3D video game user interface: fly as an atom around Earth and the Game Planets, collect Cosmic Orbs, command the paladin, druid, warrior and priest crew, and open inventory, character, map and quest panels.', keywords: '3d game ui hud interface video game playable atom planets inventory character map quests hotbar minimap party frames' }
 ];
 
@@ -49,6 +53,8 @@ const TOOL_META = {
   propose_delete_earthfeed_post: { label: 'Delete own Earthfeed post', description: 'Prepare deletion of your own post; approval required.', approval: true, signIn: true },
   propose_profile_update: { label: 'Update my profile', description: 'Prepare public profile and cosmic-address fields; approval required.', approval: true, signIn: true },
   propose_navigation: { label: 'Open a site page', description: 'Prepare a one-tap trip to an I\'m From Earth page.', approval: true, signIn: false },
+  get_weather: { label: 'Check weather', description: 'Current weather for a city (free Open-Meteo).', approval: false, signIn: false },
+  get_earth_fact: { label: 'Earth fact', description: 'A checked Earth fact from the crew vault.', approval: false, signIn: false },
   propose_remember: { label: 'Remember in this browser', description: 'Prepare a David Memory entry; approval required.', approval: true, signIn: false }
 };
 
@@ -110,6 +116,8 @@ const TOOL_DEFINITIONS = [
     path: { type: 'string', description: 'Site path beginning with /.' },
     label: { type: 'string' }
   }, ['path']),
+  toolDefinition('get_weather', 'Get current weather for a city using free Open-Meteo. Use for weather questions.', { city: { type: 'string', description: 'City name, e.g. Bethlehem' } }, ['city']),
+  toolDefinition('get_earth_fact', 'Get an Earth fact from the crew vault. Use for Earth trivia or inspiration.', {}),
   toolDefinition('propose_remember', 'Prepare a memory to save in David Memory in this browser. This does NOT save; approval is required.', {
     memory: { type: 'string' }
   }, ['memory'])
@@ -576,6 +584,31 @@ function proposeNavigation(args) {
     'Open https://imfrom.dev' + path + ' in this tab.', 'client');
 }
 
+async function getWeather(args) {
+  const city = clean(args.city, 80) || 'Bethlehem';
+  try {
+    const g = await fetchWithTimeout('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(city) + '&count=5', {}, 6000);
+    const gj = await g.json(); const results = gj.results || []; const place = results.find(r => r.country_code === 'US') || results[0];
+    if (!place) return failure('get_weather', 'City not found: ' + city, 'not_found');
+    const w = await fetchWithTimeout('https://api.open-meteo.com/v1/forecast?latitude=' + place.latitude + '&longitude=' + place.longitude + '&current=temperature_2m,weather_code,wind_speed_10m&temperature_unit=fahrenheit&wind_speed_unit=mph', {}, 6000);
+    const wj = await w.json(); const c = wj.current || {};
+    return result('get_weather', place.name + ': ' + c.temperature_2m + '°F, wind ' + c.wind_speed_10m + ' mph', { city: place.name, country: place.country, tempF: c.temperature_2m, windMph: c.wind_speed_10m, weatherCode: c.weather_code, time: c.time });
+  } catch (e) { return failure('get_weather', 'Weather check failed.', 'fetch_failed'); }
+}
+function getEarthFact() {
+  const facts = [
+    'Earth is the only known planet with liquid-water oceans on its surface.',
+    'The Overview Effect: seeing Earth from space shifts astronauts toward unity.',
+    'Earth orbits Sol at about 67,000 mph — we are all travelling together.',
+    'The Pale Blue Dot: every human ever lived on a mote of dust in a sunbeam.',
+    'Earth\'s axis tilts 23.5 degrees, giving us the seasons.',
+    'About 71% of Earth\'s surface is covered by water.',
+    'The Moon drifts about 1.5 inches farther from Earth each year.',
+    'Earth is in the Goldilocks zone — just right for liquid water and life.'
+  ];
+  const fact = facts[Math.floor(Math.random() * facts.length)];
+  return result('get_earth_fact', fact, { fact });
+}
 function proposeRemember(args) {
   const memory = clean(args.memory, 300);
   if (!memory) return failure('propose_remember', 'The memory is empty.', 'missing_memory');
@@ -602,6 +635,8 @@ async function executeTool(name, rawArgs, context) {
       case 'propose_delete_earthfeed_post': return await proposeOrDeletePost(args, ctx);
       case 'propose_profile_update': return await proposeOrUpdateProfile(args, ctx);
       case 'propose_navigation': return proposeNavigation(args);
+      case 'get_weather': return await getWeather(args);
+      case 'get_earth_fact': return getEarthFact();
       case 'propose_remember': return proposeRemember(args);
       default: return failure(name, 'David does not have that tool.', 'unknown_tool');
     }
